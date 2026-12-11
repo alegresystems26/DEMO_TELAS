@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17243c">
+<meta name="description" content="Demo interactiva de gestión textil: materiales, recetas, presupuestos, pedidos y cobros. Un archivo, todo el recorrido.">
+<title>Trama — Demo de gestión textil</title>
+<style>:root{--navy:#17243c;--navy-2:#253550;--ink:#202c42;--muted:#667288;--line:#e2e7ef;--bg:#f4f6fa;--white:#fff;--primary:#4e56dc;--primary-dark:#3a42bb;--lavender:#eef0ff;--green:#187768;--green-bg:#e9f5f1;--amber:#9c5c13;--amber-bg:#fff3df;--red:#b33b45;--red-bg:#fcecee;--shadow:0 8px 30px #17243c07;--radius:16px;--sidebar:246px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}a{color:var(--primary)}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a3a9ff;outline-offset:3px}input,select,textarea{width:100%;background:white;border:1px solid #ccd4e1;border-radius:9px;padding:10px 12px;color:var(--ink);min-height:44px}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' stroke='%23667288' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:35px}textarea{min-height:85px;resize:vertical}input[type=number]{font-variant-numeric:tabular-nums}input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--primary)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.25vw,34px);line-height:1.2;letter-spacing:-1.1px;font-weight:720}h2{font-size:19px;letter-spacing:-.35px;line-height:1.35}h3{font-size:17px;letter-spacing:-.2px}small,.small{font-size:14px}.muted{color:var(--muted)}.tiny{font-size:13px}.mono{font-variant-numeric:tabular-nums;white-space:nowrap}.strong{font-weight:650}.icon{width:20px;height:20px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon.sm{width:17px;height:17px}.icon.lg{width:24px;height:24px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hidden{display:none!important}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#d8e1ef;display:flex;flex-direction:column;padding:29px 18px 18px;z-index:40}.brand{display:flex;align-items:center;gap:12px;padding:0 12px 29px;color:white}.brand-mark{width:37px;height:39px;display:grid;place-items:center;background:#9498ff;color:var(--navy);border-radius:11px}.brand-name{font-size:27px;font-weight:740;letter-spacing:-1px;line-height:1}.brand-sub{font-size:12px;letter-spacing:1.55px;text-transform:uppercase;margin-top:7px;color:#afbed2}.nav-section{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:600;color:#92a3bb;padding:0 14px;margin-bottom:9px}.nav-list{display:flex;flex-direction:column;gap:5px}.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:12px 13px;border:0;background:transparent;color:#c8d2e3;border-radius:10px;text-align:left;font-size:14px;font-weight:550;min-height:46px}.nav-btn .icon{color:#a2b1c8}.nav-btn:hover{background:#ffffff0b;color:white}.nav-btn.active{background:#fafaff;color:#323d9e;box-shadow:0 3px 12px #0000000c}.nav-btn.active .icon{color:var(--primary)}.nav-btn .nav-count{margin-left:auto;background:#ffffff12;border-radius:5px;font-size:12px;padding:0 6px}.nav-btn.active .nav-count{background:#e8eaff}.sidebar-bottom{margin-top:auto;padding-top:24px}.sidebar-feature{border:1px solid #42516a;border-radius:12px;padding:14px;margin-bottom:16px}.sidebar-feature strong{font-size:14px;display:block;color:#f6f8fc}.sidebar-feature p{font-size:12px;color:#acbbd2;margin-top:6px;line-height:1.5}.feature-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.switch{width:38px;height:22px;border-radius:15px;background:#536079;border:0;position:relative;flex-shrink:0;padding:0}.switch:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:white;border-radius:50%;transition:transform .2s}.switch[aria-checked=true]{background:#8e94ff}.switch[aria-checked=true]:after{transform:translateX(16px)}.owner{display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid #ffffff18}.owner-name{font-size:14px;font-weight:600;color:#eff3f9}.owner-role{font-size:12px;color:#9eafc7}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#edf0fb;color:#515ba3;font-weight:700;font-size:13px;flex-shrink:0}.avatar.dark{background:#34445f;color:#e5eaf8}.avatar.teal{background:#e7f3ee;color:#287665}.avatar.orange{background:#fcf0e5;color:#a96728}
+.main-shell{margin-left:var(--sidebar);min-height:100vh}.topbar{height:78px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;gap:16px}.breadcrumb{display:flex;align-items:center;gap:13px;font-size:14px;color:var(--muted)}.breadcrumb strong{color:var(--ink);font-weight:550}.topbar-right{display:flex;align-items:center;gap:16px}.demo-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.6px;font-weight:700;padding:5px 9px;border:1px solid #dce1fa;border-radius:6px;color:#565dab;background:#f4f5ff;white-space:nowrap}.text-btn{padding:6px 0;background:transparent;border:0;color:var(--primary);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}.text-btn:hover{text-decoration:underline}.icon-btn{border:1px solid var(--line);background:white;border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.icon-btn:hover{background:var(--bg)}.icon-btn.danger{color:var(--red)}.mobile-toggle{display:none}.content{padding:32px 36px 42px;max-width:1640px;margin:auto}.page-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.page-head p{font-size:15px;color:var(--muted);margin-top:8px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:var(--muted);margin-bottom:9px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border-radius:9px;border:1px solid #d6deea;background:#fff;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap;line-height:1.35}.btn:hover{background:#f6f7fb}.btn.primary{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 3px 7px #4e56dc14}.btn.primary:hover{background:var(--primary-dark)}.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}.btn.soft{background:var(--lavender);border-color:var(--lavender);color:#484fc2}.btn.danger{background:var(--red-bg);color:var(--red);border-color:#f2d5d8}.btn.sm{min-height:34px;padding:7px 10px;font-size:13px}.btn.full{width:100%}.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px;background:#f0f2f6;color:#5c6981;font-size:12px;font-weight:650;white-space:nowrap}.badge.green{background:var(--green-bg);color:var(--green)}.badge.blue{background:var(--lavender);color:#4a50b5}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.red{background:var(--red-bg);color:var(--red)}.badge.outline{background:transparent;border:1px solid var(--line)}.money{font-variant-numeric:tabular-nums;letter-spacing:-.35px}.grid{display:grid;gap:20px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.main-aside{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.grid.dashboard{grid-template-columns:minmax(0,1.85fr) minmax(275px,1fr);align-items:start}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:hidden}.card.pad{padding:23px}.card-head{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:21px 23px;border-bottom:1px solid var(--line)}.card-head p{margin-top:3px;font-size:14px;color:var(--muted)}.card-body{padding:23px}.section-gap{margin-top:22px}.stat{padding:20px 22px;position:relative}.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}.stat-label{color:var(--muted);font-size:14px;font-weight:550}.stat-icon{width:33px;height:33px;display:grid;place-items:center;background:#f2f4fc;border-radius:9px;color:#65709e}.stat-value{font-size:29px;font-weight:720;letter-spacing:-1px;line-height:1.12;white-space:nowrap}.stat-note{font-size:12px;color:var(--muted);margin-top:9px}.stat .trend{color:var(--green);font-weight:600}.stat.alert .stat-icon{color:#ac7025;background:#fff4e5}.welcome{background:var(--navy);color:white;border-radius:var(--radius);padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}.welcome:before{content:"";position:absolute;right:35px;top:-80px;width:190px;height:270px;transform:rotate(24deg);border:1px solid #ffffff14;box-shadow:30px 0 0 0 #ffffff05,-30px 0 0 0 #ffffff05;pointer-events:none}.welcome h2{font-size:23px;font-weight:650;letter-spacing:-.6px}.welcome p{max-width:540px;color:#c0cbe1;font-size:14px;margin-top:8px}.welcome .btn{background:#e5e7ff;border:0;color:#343a85;position:relative;z-index:1}.table-wrap{overflow-x:auto}.table{border-collapse:collapse;width:100%;font-size:14px}.table th{background:#fafbfd;color:var(--muted);font-size:12px;letter-spacing:.25px;text-align:left;font-weight:600;white-space:nowrap;padding:12px 20px;border-bottom:1px solid var(--line)}.table td{padding:17px 20px;border-bottom:1px solid #eef0f5;vertical-align:middle}.table tr:last-child td{border-bottom:0}.table tbody tr:hover{background:#fcfcff}.table .right{text-align:right}.table .center{text-align:center}.table td .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.table-title{font-weight:600;color:var(--ink)}.table-link{background:transparent;border:0;padding:0;color:var(--primary);font-weight:650;text-align:left}.cell-flex{display:flex;align-items:center;gap:10px}.table .nowrap{white-space:nowrap}.empty{padding:40px 24px;text-align:center;color:var(--muted)}.empty .icon{width:35px;height:35px;color:#8f9bc0;margin-bottom:10px}.empty h3{color:var(--ink);margin-bottom:6px}.empty p{font-size:14px;margin:auto auto 15px;max-width:420px}.progress-line{height:5px;max-width:100px;border-radius:4px;background:#edf0f6;margin-top:8px;overflow:hidden}.progress-line span{display:block;height:100%;background:#7880df;border-radius:4px}.list-row{padding:15px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid #edf0f6}.list-row:last-child{border:0;padding-bottom:0}.list-row:first-child{padding-top:0}.list-row .grow{flex:1;min-width:0}.list-row strong{display:block;font-size:14px}.list-row p{font-size:13px;color:var(--muted);margin-top:2px}.date-square{width:43px;border-radius:8px;background:#f2f4fa;display:grid;place-items:center;padding:5px 4px;line-height:1.2;flex-shrink:0}.date-square strong{font-size:17px}.date-square span{font-size:10px;text-transform:uppercase;color:var(--muted)}.activity-item{display:flex;gap:12px;padding-bottom:19px;position:relative}.activity-item:last-child{padding-bottom:0}.activity-item:not(:last-child):after{content:"";width:1px;background:var(--line);left:14px;top:29px;bottom:0;position:absolute}.activity-symbol{width:29px;height:29px;background:#f2f4fa;border-radius:8px;color:#74809b;display:grid;place-items:center;flex-shrink:0}.activity-item p{font-size:13px;color:var(--muted);margin-top:3px}.activity-item strong{font-size:14px;font-weight:600}.activity-item time{font-size:11px;color:var(--muted)}.checklist{display:flex;flex-direction:column;gap:12px}.check-item{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check-item .icon{color:var(--green);width:17px;height:17px;margin-top:2px}.note{padding:13px 16px;background:#eef2ff;border:1px solid #dfe4fc;border-radius:10px;color:#475781;font-size:14px;display:flex;align-items:flex-start;gap:10px;line-height:1.55}.note .icon{flex-shrink:0;margin-top:1px}.note.warning{background:#fff7e8;border-color:#f3e3c7;color:#87602d}.note.success{background:var(--green-bg);border-color:#cfebe1;color:#276c5e}.note.neutral{background:#f6f8fb;border-color:var(--line);color:var(--muted)}.toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.search{position:relative;min-width:220px;max-width:340px;width:100%}.search .icon{position:absolute;top:12px;left:12px;color:#7d89a0;width:18px;height:18px}.search input{padding-left:39px;background:white;font-size:14px}.pills{display:flex;gap:4px;flex-wrap:wrap;background:#e9edf5;border-radius:9px;padding:4px;max-width:100%}.pill{background:transparent;border:0;border-radius:7px;padding:8px 12px;font-size:13px;color:#627087;min-height:35px;font-weight:550}.pill.active{background:#fff;color:#343f81;box-shadow:0 2px 5px #23304a0b}.pill:hover{color:var(--primary)}.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.filters select{font-size:14px;min-height:40px;padding-top:8px;padding-bottom:8px;width:auto;min-width:150px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:14px;font-weight:600}.field .hint{font-size:12px;color:var(--muted);line-height:1.45}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.form-grid .span-2{grid-column:span 2}.form-grid .span-3{grid-column:span 3}.form-section{padding:22px 23px;border-bottom:1px solid var(--line)}.form-section:last-child{border-bottom:0}.section-label{display:flex;align-items:center;gap:10px;margin-bottom:17px;font-size:16px;font-weight:650}.section-label .section-icon{width:29px;height:29px;border-radius:8px;background:var(--lavender);display:grid;place-items:center;color:var(--primary)}.quote-line{display:grid;grid-template-columns:minmax(0,1fr) 96px 36px;gap:10px;align-items:end;padding:13px 0;border-bottom:1px solid #eef1f6}.quote-line:first-child{padding-top:0}.quote-line .icon-btn{height:44px}.quote-line:last-child{border-bottom:0}.quote-line label{font-size:12px;color:var(--muted);font-weight:550}.quote-line select,.quote-line input{font-size:14px}.quote-line-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.summary{position:sticky;top:22px}.summary .total-box{background:var(--navy);padding:23px;color:white}.summary .total-box .label{font-size:13px;color:#bac7df}.summary .total-box .big{font-size:31px;letter-spacing:-.8px;font-weight:730;margin-top:5px}.summary-row{display:flex;justify-content:space-between;gap:14px;font-size:14px;margin:11px 0}.summary-row .muted{font-size:13px}.summary-row.total{border-top:1px solid var(--line);padding-top:14px;font-weight:700}.summary-row.green{color:var(--green)}.separator{height:1px;background:var(--line);margin:17px 0}.mini-material{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f6;font-size:13px}.mini-material:last-child{border-bottom:0}.mini-material small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.mini-material .quantity{white-space:nowrap;font-variant-numeric:tabular-nums}.formula{font-size:12px;background:#f6f7fb;border-radius:8px;color:var(--muted);padding:11px 12px;margin-top:14px}.recipe-card{display:flex;flex-direction:column}.recipe-visual{height:124px;padding:20px;display:flex;justify-content:space-between;align-items:flex-start;background:#eef1fb;position:relative;overflow:hidden}.recipe-visual.flag{background:#eaf3f0}.recipe-visual.other{background:#fbf1e8}.recipe-visual .product-svg{width:95px;height:95px;color:#717bb1;position:absolute;right:30px;top:12px}.recipe-visual.flag .product-svg{color:#609b86}.recipe-visual.other .product-svg{color:#b68c69}.recipe-card .card-body{padding:20px;flex:1;display:flex;flex-direction:column}.recipe-card h3{font-size:17px}.recipe-card .variant{font-size:13px;color:var(--muted);margin-top:3px}.recipe-tags{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.recipe-tags span{font-size:12px;color:#69768c;background:#f4f6fa;border:1px solid #edf0f4;padding:4px 7px;border-radius:5px}.recipe-cost{display:flex;justify-content:space-between;align-items:flex-end;padding-top:15px;margin-top:auto;border-top:1px solid var(--line)}.recipe-cost small{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}.recipe-cost strong{font-size:20px;letter-spacing:-.4px}.recipe-footer{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.recipe-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 95px 35px;gap:10px;align-items:end;margin:12px 0}.recipe-row label{font-size:12px;color:var(--muted)}.recipe-row input,.recipe-row select{font-size:14px}.recipe-row .icon-btn{height:44px}.scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.scope-card{padding:22px;border:1px solid var(--line);border-radius:12px;background:white}.scope-card.optional{border-color:#cbd0ff;background:#f7f7ff}.scope-card h3{margin:13px 0 14px}.scope-card ul{padding-left:18px;margin:0;font-size:14px;color:var(--muted)}.scope-card li{margin:8px 0}.walkthrough{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.walk-step{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:18px;transition:border-color .15s,transform .15s;min-width:0}.walk-step:hover{border-color:#a5acec;transform:translateY(-2px)}.walk-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--lavender);color:var(--primary);border-radius:10px;margin-bottom:12px}.walk-step strong{font-size:14px;display:block;margin-bottom:6px}.walk-step p{font-size:12px;color:var(--muted);line-height:1.5}.step-number{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}.toggle-row p{font-size:14px;color:var(--muted);margin-top:4px}.toggle-row .switch{background:#b2bbce;width:43px;height:25px}.toggle-row .switch:after{width:19px;height:19px}.toggle-row .switch[aria-checked=true]{background:var(--primary)}.toggle-row .switch[aria-checked=true]:after{transform:translateX(18px)}.storage-label{font-size:12px;display:flex;gap:6px;align-items:center;color:var(--muted)}.app-footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:12px;color:#7b879a}.app-footer button{font-size:12px}.accordion{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}.accordion summary{cursor:pointer;padding:14px 17px;font-size:14px;font-weight:600;background:#fbfcfe}.accordion .accordion-body{padding:17px;font-size:14px;color:var(--muted)}.accordion p+p{margin-top:12px}.question-list{margin:0;padding-left:19px;font-size:14px;color:var(--muted)}.question-list li{margin-bottom:11px}.question-list strong{color:var(--ink)}
+dialog{padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:#fff;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-shadow:0 30px 100px #17243c38;overflow:hidden}dialog::backdrop{background:#111c3290;backdrop-filter:blur(3px)}dialog.wide{width:min(1000px,calc(100vw - 32px))}dialog.small-dialog{width:min(490px,calc(100vw - 32px))}.dialog-inner{display:flex;flex-direction:column;max-height:calc(100dvh - 50px)}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 25px;border-bottom:1px solid var(--line);gap:18px;flex-shrink:0}.dialog-head h2{font-size:21px}.dialog-head p{font-size:13px;color:var(--muted);margin-top:5px}.dialog-body{padding:24px 25px;overflow-y:auto;min-height:0;overscroll-behavior:contain}.dialog-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:17px 25px;border-top:1px solid var(--line);background:#fafbfd;flex-wrap:wrap;flex-shrink:0}.dialog-footer .left{margin-right:auto}.form-error{background:var(--red-bg);border:1px solid #f4d0d4;color:var(--red);font-size:14px;border-radius:9px;padding:12px 15px;margin-bottom:16px}.detail-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}.detail-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}.detail-kv dt{font-size:12px;color:var(--muted);margin-bottom:4px}.detail-kv dd{margin:0;font-size:14px;font-weight:550}.detail-box{background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:18px}.detail-box h3{margin-bottom:12px;font-size:15px}.detail-box+.detail-box{margin-top:14px}.order-steps{display:flex;gap:6px;margin:0 0 23px;padding:0;list-style:none}.order-steps li{flex:1;border-top:4px solid #e3e7ef;padding-top:9px;font-size:12px;color:var(--muted)}.order-steps li.done{border-color:#8187dc;color:#4c55a6}.order-steps li.current{border-color:var(--primary);color:var(--primary);font-weight:650}.receipt-total{font-size:30px;font-weight:740;letter-spacing:-.9px;margin:6px 0}.doc-header{display:flex;justify-content:space-between;gap:15px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}.doc-brand{font-size:24px;font-weight:740;letter-spacing:-.8px;color:var(--navy)}.doc-header p{font-size:13px;color:var(--muted);margin-top:3px}.doc-info{text-align:right}.doc-total{margin-left:auto;max-width:320px;margin-top:23px;text-align:right}.doc-total strong{font-size:27px;font-weight:730}.doc-note{margin-top:23px;background:#f7f8fb;padding:14px;border-radius:8px;font-size:13px;color:var(--muted);white-space:pre-line}.payment-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.payment-line:last-child{border:0}.consume-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 130px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}.consume-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.consume-row .stock-info{text-align:right;font-size:13px}.consume-row input{font-size:14px}.consumption-head{display:grid;grid-template-columns:minmax(0,1fr) 100px 130px;gap:12px;font-size:12px;color:var(--muted);margin:17px 0 0}.consumption-head span:nth-child(2){text-align:right}.guide-step{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}.guide-step:last-child{border:0}.guide-step .number{width:29px;height:29px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;background:var(--lavender);color:var(--primary);font-weight:700;font-size:14px}.guide-step p{font-size:14px;color:var(--muted);margin:5px 0 10px}#toasts{position:fixed;bottom:24px;right:24px;z-index:100;display:flex;flex-direction:column;gap:9px;max-width:calc(100vw - 32px)}.toast{padding:14px 18px;background:var(--navy);color:white;box-shadow:0 8px 35px #17243c33;border-radius:10px;font-size:14px;display:flex;align-items:center;gap:10px;max-width:430px;animation:toastIn .2s ease}.toast.error{background:#8f313c}.toast .icon{width:18px;height:18px}.mobile-backdrop{display:none}#print-surface{display:none}.print-only{display:none}@keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:1600px){.content{padding:38px 48px}.topbar{padding:0 48px}.stat-value{font-size:34px}}
+@media(max-width:1250px){:root{--sidebar:222px}.sidebar{padding-left:12px;padding-right:12px}.content{padding:27px 25px 35px}.topbar{padding:0 25px}.grid.dashboard{grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr)}.grid.main-aside{grid-template-columns:minmax(0,1fr) 290px}.table td,.table th{padding-left:15px;padding-right:15px}.stat{padding:18px}.stat-value{font-size:26px}.walkthrough{grid-template-columns:repeat(3,minmax(0,1fr))}.scope-grid{grid-template-columns:1fr}.scope-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}}
+@media(max-width:1050px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.dashboard{grid-template-columns:1fr}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.main-aside{grid-template-columns:1fr}.summary{position:static}.topbar-right .text-btn{font-size:0}.topbar-right .text-btn .icon{width:20px;height:20px}.detail-grid{grid-template-columns:1fr}.content{padding:25px 24px}.page-head{align-items:flex-start}.welcome{gap:16px}.welcome h2{font-size:21px}}
+@media(max-width:780px){:root{--sidebar:250px}.sidebar{transform:translateX(-100%);transition:transform .2s;padding-top:24px}.sidebar.open{transform:translateX(0)}.mobile-backdrop.visible{display:block;position:fixed;inset:0;background:#15203880;border:0;z-index:39}.main-shell{margin-left:0}.topbar{height:67px;padding:0 18px}.mobile-toggle{display:inline-flex;border:0}.breadcrumb{gap:8px;font-size:13px}.breadcrumb .desktop-crumb{display:none}.topbar-right{gap:11px}.topbar-right .avatar{display:none}.content{padding:24px 18px 30px}.page-head{gap:15px;flex-wrap:wrap;margin-bottom:21px}.page-head p{font-size:14px}h1{font-size:28px}.page-head .actions{margin-left:auto}.card-head,.card-body,.card.pad{padding:19px}.form-section{padding:19px}.welcome{align-items:flex-start}.welcome p{font-size:13px}.welcome .btn{font-size:12px;padding:10px 11px;min-width:105px}.toolbar{align-items:flex-start;gap:12px}.search{max-width:100%}.grid{gap:15px}.stat-value{font-size:29px}.app-footer{align-items:flex-start;flex-direction:column;gap:7px}.walkthrough{grid-template-columns:repeat(2,minmax(0,1fr))}.dialog-head,.dialog-body{padding:20px}.dialog-footer{padding:15px 20px}.dialog-footer .btn{font-size:13px}.hide-mobile{display:none!important}.table th,.table td{padding:14px 14px}.scope-card ul{display:block}.form-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid .span-3{grid-column:span 2}.recipe-row{grid-template-columns:minmax(0,1fr) 78px 73px 32px;gap:7px}.consumption-head,.consume-row{grid-template-columns:minmax(0,1fr) 75px 90px;gap:9px}}
+@media(max-width:480px){.content{padding:22px 14px}.topbar{padding:0 12px}.breadcrumb{gap:5px}.demo-pill{font-size:10px;padding:4px 6px}.topbar-right{gap:8px}.page-head .actions{width:100%;margin-left:0}.page-head .actions .btn{flex:1;font-size:13px}.grid.four{gap:10px}.stat{padding:16px 14px}.stat-value{font-size:25px}.stat-label{font-size:12px}.stat-icon{width:28px;height:28px}.stat-top{margin-bottom:14px;gap:5px}.stat-note{font-size:11px}.grid.two,.grid.three{grid-template-columns:1fr}.welcome{padding:21px;display:block}.welcome .btn{margin-top:15px}.walk-step{padding:15px}.walk-step strong{font-size:13px}.walk-step p{font-size:12px}.pills{gap:2px;padding:3px}.pill{font-size:12px;padding:7px 8px}.form-grid,.form-grid.three{grid-template-columns:1fr}.form-grid .span-2,.form-grid .span-3{grid-column:auto}.quote-line{grid-template-columns:minmax(0,1fr) 74px 32px;gap:7px}.quote-line select{font-size:13px;padding-left:9px}.quote-line .icon-btn{width:32px}.recipe-row{grid-template-columns:1fr 1fr 32px;border-bottom:1px solid var(--line);padding-bottom:15px}.recipe-row .field:first-child{grid-column:1/-1}.recipe-row .icon-btn{width:32px}.dialog-head,.dialog-body{padding:18px}.dialog-footer{padding:14px 18px;gap:7px}.dialog-footer .left{width:100%;margin:0}.dialog-footer .btn{white-space:normal}.doc-header{gap:9px}.doc-brand{font-size:21px}.doc-info{font-size:13px}.detail-kv{gap:14px}.consume-row{font-size:13px}.consume-row .stock-info{font-size:12px}.consume-row small{font-size:11px}.order-steps li{font-size:10px}.card-head h2{font-size:17px}.card-head .text-btn{font-size:12px}.table .compact-hidden{display:none}.table td,.table th{padding-left:12px;padding-right:12px}.table{font-size:13px}#toasts{bottom:15px;right:15px}.badge{font-size:11px}.recipe-cost strong{font-size:21px}}
+@media print{@page{size:A4;margin:18mm}body{background:white;color:#1c2635;font-size:12pt}#app,#dialog,#toasts,#import-file{display:none!important}#print-surface{display:block!important}.print-only{display:block}.doc-brand{font-size:27pt}.doc-header{padding-bottom:18pt;margin-bottom:20pt}.table{font-size:11pt}.table th,.table td{padding:12pt 8pt}.doc-total{max-width:280pt}.doc-total strong{font-size:24pt}.doc-note{background:none;border:1px solid #ddd;margin-top:28pt}.print-footer{margin-top:40pt;border-top:1px solid #ddd;padding-top:10pt;font-size:9pt;color:#666}.print-scope h1{font-size:25pt;margin-bottom:12pt}.print-scope h2{font-size:17pt;margin:20pt 0 10pt}.print-scope p,.print-scope li{font-size:11pt;line-height:1.6}.table tr{break-inside:avoid}.doc-header,.doc-total{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="print-surface"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<script>(function (root) {
+  'use strict';
+  const VERSION = 1;
+  const KEY = 'trama.demo.v1';
+  const TODAY = '2026-12-11';
+  const EPS = 0.00011;
+  const ORDER_STATUSES = ['Confirmado', 'En producción', 'Listo', 'Entregado', 'Cancelado'];
+  let state;
+  let seeding = false;
+  let storage = { persistent: true, message: 'Cambios guardados en este navegador.' };
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const money = value => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+  const qty = value => Math.round((Number(value) + Number.EPSILON) * 10000) / 10000;
+  const id = prefix => prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  const fail = message => { throw new Error(message); };
+  const str = (value, fallback) => String(value == null ? (fallback || '') : value).trim();
+  const noteText = value => {
+    if (value == null) return '';
+    if (typeof value !== 'string') fail('Las observaciones deben ser texto.');
+    const result = value.trim();
+    if (result.length > 2000) fail('Las observaciones admiten hasta 2000 caracteres.');
+    return result;
+  };
+  const finite = (value, label, minimum, maximum) => {
+    if (value === '' || value == null || typeof value === 'boolean' || !Number.isFinite(Number(value))) fail('Ingresá un valor válido para ' + label + '.');
+    const result = Number(value);
+    if (result < (minimum == null ? 0 : minimum) || result > (maximum == null ? 100000000000 : maximum)) fail('El valor de ' + label + ' está fuera del rango permitido.');
+    return result;
+  };
+  const date = (value, label) => {
+    const result = str(value);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(result) || !Number.isFinite(Date.parse(result + 'T12:00:00Z')) || new Date(result + 'T12:00:00Z').toISOString().slice(0, 10) !== result) fail('Ingresá una fecha válida para ' + (label || 'el registro') + '.');
+    return result;
+  };
+  const material = materialId => state.materials.find(item => item.id === materialId) || fail('No se encontró el material.');
+  const order = orderId => state.orders.find(item => item.id === orderId) || fail('No se encontró el pedido.');
+  const client = clientId => state.clients.find(item => item.id === clientId) || fail('Seleccioná un cliente válido.');
+  const nextNumber = (items, prefix, start) => prefix + String(Math.max(start - 1, ...items.map(item => Number(String(item.number).replace(/\D/g, '')) || 0)) + 1);
+  function log(title, detail, when) {
+    state.activity.unshift({ id: id('act'), date: when || TODAY, title, detail: detail || '' });
+    state.activity = state.activity.slice(0, 80);
+  }
+  function persist() {
+    if (seeding) return;
+    try {
+      if (!root.localStorage) throw new Error('Storage unavailable');
+      root.localStorage.setItem(KEY, JSON.stringify(state));
+      storage = { persistent: true, message: 'Cambios guardados en este navegador.' };
+    } catch (error) {
+      storage = { persistent: false, message: 'Este navegador no permite guardar cambios locales. Podés exportar los datos antes de cerrar.' };
+    }
+  }
+  function transact(action) {
+    const before = copy(state);
+    try {
+      const result = action();
+      persist();
+      return copy(result == null ? state : result);
+    } catch (error) {
+      state = before;
+      throw error;
+    }
+  }
+  function getStock(materialId, excludingOrderId) {
+    const item = material(materialId);
+    let reserved = 0;
+    if (state.settings.reservationsEnabled) {
+      state.orders.forEach(itemOrder => {
+        if (itemOrder.id === excludingOrderId || itemOrder.consumed || itemOrder.status === 'Cancelado') return;
+        reserved += (itemOrder.reservedMaterials || []).filter(line => line.materialId === materialId).reduce((sum, line) => sum + line.quantity, 0);
+      });
+    }
+    reserved = qty(reserved);
+    return { physical: qty(item.stock), reserved, available: qty(item.stock - reserved) };
+  }
+  function balance(orderId) {
+    const item = order(orderId);
+    if (item.status === 'Cancelado') return 0;
+    const paid = state.payments.filter(payment => payment.orderId === orderId).reduce((sum, payment) => sum + payment.amount, 0);
+    return Math.max(0, money(item.calculation.saleTotal - paid));
+  }
+  function reserveInternal(item, strict) {
+    if (!state.settings.reservationsEnabled) {
+      if (strict) fail('Activá el adicional de reservas para comprometer materiales.');
+      return false;
+    }
+    if (item.consumed || ['Cancelado', 'Listo', 'Entregado'].includes(item.status)) {
+      if (strict) fail('Este pedido no admite una reserva de materiales.');
+      return false;
+    }
+    const requirements = item.calculation.materials;
+    const shortage = requirements.find(line => getStock(line.materialId, item.id).available + EPS < line.quantity);
+    if (shortage) {
+      item.reservationStatus = 'Sin stock suficiente';
+      if (strict) fail('No alcanza el stock disponible de ' + shortage.name + ' para reservar este pedido completo.');
+      return false;
+    }
+    item.reservedMaterials = requirements.map(line => ({ materialId: line.materialId, quantity: line.quantity }));
+    item.reservationStatus = 'Reservado';
+    return true;
+  }
+  function autoReserve() {
+    if (!state.settings.reservationsEnabled) return;
+    state.orders.slice().sort((a, b) => a.date.localeCompare(b.date) || a.number.localeCompare(b.number)).forEach(item => {
+      if (!item.consumed && item.status !== 'Cancelado' && !item.reservedMaterials.length) reserveInternal(item, false);
+    });
+  }
+  function calculateQuote(input) {
+    input = input || {};
+    if (!Array.isArray(input.lines) || !input.lines.length) fail('Agregá al menos un artículo al presupuesto.');
+    if (input.lines.length > 100) fail('El presupuesto admite hasta 100 líneas.');
+    const markupPct = finite(input.markupPct == null ? state.settings.markupPct : input.markupPct, 'el recargo', 0, 1000);
+    const laborRate = finite(input.laborRate == null ? state.settings.laborRate : input.laborRate, 'el valor de la hora', 0);
+    const extraCost = money(finite(input.extraCost == null ? 0 : input.extraCost, 'los cargos adicionales', 0));
+    const seen = new Set();
+    const totals = new Map();
+    const lines = input.lines.map(request => {
+      if (seen.has(request.recipeId)) fail('Cada receta debe aparecer una sola vez. Ajustá su cantidad en la línea existente.');
+      seen.add(request.recipeId);
+      const recipe = state.recipes.find(item => item.id === request.recipeId) || fail('Seleccioná una receta válida.');
+      const count = finite(request.qty, 'la cantidad de artículos', 1, 100000);
+      if (!Number.isInteger(count)) fail('La cantidad de artículos debe ser un número entero.');
+      const components = recipe.materials.map(component => {
+        const item = material(component.materialId);
+        const amount = qty(component.qty * (1 + component.wastePct / 100) * count);
+        const cost = money(amount * item.cost);
+        const row = { materialId: item.id, name: item.name, unit: item.unit, qtyPerUnit: component.qty, wastePct: component.wastePct, quantity: amount, costUnit: item.cost, total: cost };
+        if (!totals.has(item.id)) totals.set(item.id, { materialId: item.id, name: item.name, unit: item.unit, quantity: 0, costUnit: item.cost, total: 0 });
+        const combined = totals.get(item.id);
+        combined.quantity = qty(combined.quantity + amount);
+        combined.total = money(combined.total + cost);
+        return row;
+      });
+      const laborMinutes = qty(recipe.setupMinutes + recipe.unitMinutes * count);
+      const materialCost = money(components.reduce((sum, component) => sum + component.total, 0));
+      const laborCost = money(laborMinutes / 60 * laborRate);
+      return { recipeId: recipe.id, name: recipe.name, variant: recipe.variant, category: recipe.category, qty: count, setupMinutes: recipe.setupMinutes, unitMinutes: recipe.unitMinutes, laborMinutes, materials: components, materialCost, laborCost, costTotal: money(materialCost + laborCost) };
+    });
+    const materials = Array.from(totals.values());
+    const materialCost = money(lines.reduce((sum, line) => sum + line.materialCost, 0));
+    const laborMinutes = qty(lines.reduce((sum, line) => sum + line.laborMinutes, 0));
+    const laborCost = money(lines.reduce((sum, line) => sum + line.laborCost, 0));
+    const baseCost = money(materialCost + laborCost);
+    const costTotal = money(baseCost + extraCost);
+    const hasOverride = input.saleOverride !== '' && input.saleOverride != null;
+    const saleTotal = hasOverride ? money(finite(input.saleOverride, 'el precio final', 0)) : money(costTotal * (1 + markupPct / 100));
+    [materialCost, laborMinutes, laborCost, costTotal, saleTotal].forEach(value => finite(value, 'el total calculado'));
+    let allocatedExtra = 0;
+    let allocatedSale = 0;
+    const totalQty = lines.reduce((sum, line) => sum + line.qty, 0);
+    lines.forEach((line, index) => {
+      const ratio = baseCost > 0 ? line.costTotal / baseCost : line.qty / totalQty;
+      line.extraCost = index === lines.length - 1 ? money(extraCost - allocatedExtra) : money(extraCost * ratio);
+      allocatedExtra = money(allocatedExtra + line.extraCost);
+      line.costTotal = money(line.costTotal + line.extraCost);
+      line.unitCost = money(line.costTotal / line.qty);
+      line.saleTotal = index === lines.length - 1 ? money(saleTotal - allocatedSale) : money(saleTotal * (costTotal > 0 ? line.costTotal / costTotal : line.qty / totalQty));
+      allocatedSale = money(allocatedSale + line.saleTotal);
+      line.lineTotal = line.saleTotal;
+      line.unitPrice = money(line.saleTotal / line.qty);
+    });
+    return { lines, materials, materialCost, laborMinutes, laborCost, laborRate, extraCost, costTotal, markupPct, saleTotal, profit: money(saleTotal - costTotal), saleOverride: hasOverride ? saleTotal : null };
+  }
+  function createQuoteInternal(input, meta) {
+    client(input.clientId);
+    const calculation = calculateQuote(input);
+    const createdDate = (meta && meta.date) || TODAY;
+    const validUntil = date(input.validUntil || '2026-12-18', 'la vigencia');
+    const deliveryDate = date(input.deliveryDate || '2026-12-21', 'la entrega');
+    if (validUntil < createdDate) fail('La vigencia no puede ser anterior a la fecha del presupuesto.');
+    if (deliveryDate < createdDate) fail('La entrega prevista no puede ser anterior al presupuesto.');
+    const item = { id: (meta && meta.id) || id('quote'), number: (meta && meta.number) || nextNumber(state.quotes, 'PR-', 1031), clientId: input.clientId, date: createdDate, validUntil, deliveryDate, note: noteText(input.note), status: input.status === 'Enviado' ? 'Enviado' : 'Borrador', lines: copy(calculation.lines), calculation: copy(calculation) };
+    state.quotes.unshift(item);
+    log('Presupuesto creado', item.number + ' · ' + client(input.clientId).name, createdDate);
+    return item;
+  }
+  function acceptQuoteInternal(quoteId, meta) {
+    const quote = state.quotes.find(item => item.id === quoteId) || fail('No se encontró el presupuesto.');
+    const existing = state.orders.find(item => item.quoteId === quoteId);
+    if (existing) return existing;
+    if (quote.status === 'Aceptado') fail('Este presupuesto ya fue aceptado.');
+    if (!meta && quote.validUntil < TODAY) fail('El presupuesto está vencido. Creá uno nuevo con las condiciones vigentes.');
+    const createdDate = (meta && meta.date) || TODAY;
+    if (quote.deliveryDate < createdDate) fail('La entrega prevista ya pasó. Creá un presupuesto con una nueva fecha de entrega antes de aceptarlo.');
+    const item = { id: (meta && meta.id) || id('order'), number: (meta && meta.number) || nextNumber(state.orders, 'P-', 2401), quoteId: quote.id, clientId: quote.clientId, date: createdDate, deliveryDate: quote.deliveryDate, dueDate: '', note: quote.note, status: 'Confirmado', lines: copy(quote.lines), calculation: copy(quote.calculation), consumed: false, actualMaterials: [], reservedMaterials: [], reservationStatus: 'Sin reserva' };
+    state.orders.unshift(item);
+    quote.status = 'Aceptado';
+    quote.orderId = item.id;
+    if (state.settings.reservationsEnabled) reserveInternal(item, false);
+    log('Pedido confirmado', item.number + ' · ' + client(item.clientId).name, createdDate);
+    return item;
+  }
+  function consumeInternal(orderId, actualsArray) {
+    const item = order(orderId);
+    if (item.consumed) return item;
+    if (item.status === 'Cancelado') fail('No se puede consumir material de un pedido cancelado.');
+    const actuals = actualsArray == null ? item.calculation.materials.map(line => ({ materialId: line.materialId, quantity: line.quantity })) : actualsArray;
+    if (!Array.isArray(actuals) || !actuals.length) fail('Indicá los materiales utilizados.');
+    const seen = new Set();
+    const rows = actuals.map(row => {
+      const mat = material(row.materialId);
+      if (seen.has(mat.id)) fail('Un mismo material no puede repetirse en el consumo.');
+      seen.add(mat.id);
+      const amount = qty(finite(row.quantity, 'el consumo de ' + mat.name, 0));
+      const available = getStock(mat.id, item.id).available;
+      if (amount > available + EPS) fail('No alcanza el stock disponible de ' + mat.name + '. Disponible: ' + available + ' ' + mat.unit + '.');
+      return { materialId: mat.id, name: mat.name, unit: mat.unit, quantity: amount, costUnit: mat.cost, total: money(amount * mat.cost) };
+    });
+    const requiredIds = item.calculation.materials.map(row => row.materialId);
+    if (requiredIds.some(materialId => !seen.has(materialId))) fail('Revisá todos los materiales previstos. Si uno no se utilizó, ingresá cantidad cero.');
+    if (!rows.some(row => row.quantity > 0)) fail('Registrá al menos un consumo mayor que cero.');
+    rows.forEach(row => {
+      const mat = material(row.materialId);
+      mat.stock = qty(mat.stock - row.quantity);
+      if (row.quantity > 0) state.movements.unshift({ id: id('mov'), date: TODAY, materialId: mat.id, type: 'consumo', quantity: -row.quantity, reason: 'Consumo de ' + item.number, orderId: item.id });
+    });
+    item.consumed = true;
+    item.actualMaterials = rows;
+    item.actualMaterialCost = money(rows.reduce((sum, row) => sum + row.total, 0));
+    item.consumedDate = TODAY;
+    item.reservedMaterials = [];
+    item.reservationStatus = 'Consumido';
+    if (item.status === 'Confirmado') item.status = 'En producción';
+    autoReserve();
+    log('Consumo registrado', item.number + ' · ' + rows.filter(row => row.quantity > 0).length + ' materiales');
+    return item;
+  }
+  function addPaymentInternal(input, meta) {
+    const item = order(input.orderId);
+    if (item.status === 'Cancelado') fail('No se pueden registrar pagos en un pedido cancelado.');
+    const amount = money(finite(input.amount, 'el importe del pago', 0.01));
+    if (amount > balance(item.id) + 0.001) fail('El pago supera el saldo pendiente del pedido.');
+    const when = date(input.date || TODAY, 'el pago');
+    if (when < item.date) fail('La fecha del pago no puede ser anterior al pedido.');
+    const result = { id: (meta && meta.id) || id('pay'), orderId: item.id, date: when, amount, method: str(input.method, 'Transferencia'), note: str(input.note) };
+    if (!result.method) fail('Seleccioná un medio de pago.');
+    state.payments.unshift(result);
+    log('Pago registrado', item.number + ' · ' + client(item.clientId).name, when);
+    return result;
+  }
+  function validateDataset(candidate) {
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate) || candidate.version !== VERSION) fail('El archivo no corresponde a una copia de esta demo (versión 1).');
+    const storedNumber = (value, label, minimum, maximum) => {
+      if (typeof value !== 'number' || !Number.isFinite(value)) fail('El archivo contiene un valor numérico inválido en ' + label + '.');
+      return finite(value, label, minimum, maximum);
+    };
+    const storedId = value => {
+      if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) fail('El archivo contiene un identificador inválido.');
+      return value;
+    };
+    const storedDate = (value, label) => {
+      if (typeof value !== 'string' || date(value, label) !== value) fail('El archivo contiene una fecha inválida.');
+      return value;
+    };
+    const arrays = ['materials', 'recipes', 'clients', 'quotes', 'orders', 'payments', 'movements', 'activity'];
+    arrays.forEach(key => {
+      if (!Array.isArray(candidate[key]) || candidate[key].length > 20000) fail('El archivo tiene una estructura inválida en ' + key + '.');
+      const ids = new Set();
+      candidate[key].forEach(item => {
+        if (!item || typeof item !== 'object' || ids.has(item.id)) fail('El archivo contiene identificadores inválidos o repetidos.');
+        storedId(item.id);
+        ids.add(item.id);
+      });
+    });
+    if (!candidate.settings || typeof candidate.settings.reservationsEnabled !== 'boolean') fail('La configuración del archivo es inválida.');
+    storedNumber(candidate.settings.laborRate, 'el valor de la hora');
+    storedNumber(candidate.settings.markupPct, 'el recargo', 0, 1000);
+    const mats = new Map(candidate.materials.map(item => [item.id, item]));
+    const clients = new Set(candidate.clients.map(item => item.id));
+    const recipes = new Set(candidate.recipes.map(item => item.id));
+    const orders = new Map(candidate.orders.map(item => [item.id, item]));
+    const quotes = new Map(candidate.quotes.map(item => [item.id, item]));
+    candidate.materials.forEach(item => {
+      if (!str(item.name) || !str(item.unit)) fail('Hay un material sin nombre o unidad.');
+      ['cost', 'stock', 'min'].forEach(key => storedNumber(item[key], key));
+    });
+    candidate.clients.forEach(item => { if (!str(item.name)) fail('Hay un cliente sin nombre.'); });
+    candidate.recipes.forEach(item => {
+      if (!str(item.name) || !Array.isArray(item.materials) || !item.materials.length) fail('Hay una receta incompleta.');
+      storedNumber(item.setupMinutes, 'la preparación'); storedNumber(item.unitMinutes, 'el tiempo por unidad');
+      const used = new Set();
+      item.materials.forEach(line => {
+        storedId(line.materialId);
+        if (!mats.has(line.materialId) || used.has(line.materialId)) fail('Una receta tiene materiales inexistentes o repetidos.');
+        used.add(line.materialId); storedNumber(line.qty, 'el consumo', 0.0001); storedNumber(line.wastePct, 'la merma', 0, 100);
+      });
+    });
+    function checkCalculation(calc) {
+      if (!calc || !Array.isArray(calc.materials) || !calc.materials.length || !Array.isArray(calc.lines) || !calc.lines.length) fail('Hay un presupuesto sin cálculo válido.');
+      ['materialCost', 'laborMinutes', 'laborCost', 'laborRate', 'extraCost', 'costTotal', 'markupPct', 'saleTotal'].forEach(key => storedNumber(calc[key], key));
+      storedNumber(calc.profit, 'el resultado', -100000000000);
+      if (calc.saleOverride != null) storedNumber(calc.saleOverride, 'el precio final manual');
+      calc.materials.forEach(line => {
+        storedId(line.materialId);
+        if (!mats.has(line.materialId) || !str(line.name) || !str(line.unit)) fail('Un cálculo tiene materiales inválidos.');
+        ['quantity', 'costUnit', 'total'].forEach(key => storedNumber(line[key], key));
+      });
+      calc.lines.forEach(line => {
+        storedId(line.recipeId);
+        if (!recipes.has(line.recipeId) || !Number.isInteger(line.qty) || line.qty < 1) fail('Un cálculo tiene artículos inválidos.');
+        ['qty', 'setupMinutes', 'unitMinutes', 'laborMinutes', 'materialCost', 'laborCost', 'extraCost', 'costTotal', 'unitCost', 'saleTotal', 'lineTotal', 'unitPrice'].forEach(key => storedNumber(line[key], key));
+        if (!Array.isArray(line.materials) || !line.materials.length) fail('Una línea de presupuesto no tiene materiales válidos.');
+        line.materials.forEach(component => {
+          storedId(component.materialId);
+          if (!mats.has(component.materialId)) fail('Una línea refiere a un material inexistente.');
+          ['qtyPerUnit', 'wastePct', 'quantity', 'costUnit', 'total'].forEach(key => storedNumber(component[key], key));
+        });
+      });
+      const materialSum = money(calc.materials.reduce((sum, line) => sum + line.total, 0));
+      const salesSum = money(calc.lines.reduce((sum, line) => sum + line.saleTotal, 0));
+      if (Math.abs(materialSum - calc.materialCost) > 0.011 || Math.abs(calc.materialCost + calc.laborCost + calc.extraCost - calc.costTotal) > 0.011 || Math.abs(calc.saleTotal - calc.costTotal - calc.profit) > 0.011 || Math.abs(salesSum - calc.saleTotal) > 0.011) fail('Los importes del archivo no son consistentes.');
+    }
+    candidate.quotes.forEach(item => {
+      storedId(item.clientId);
+      if (item.orderId !== undefined) {
+        storedId(item.orderId);
+        if (!orders.has(item.orderId)) fail('Un presupuesto refiere a un pedido inexistente.');
+      }
+      if (!clients.has(item.clientId) || !['Borrador', 'Enviado', 'Aceptado'].includes(item.status)) fail('Hay un presupuesto inválido.');
+      storedDate(item.date); storedDate(item.validUntil); storedDate(item.deliveryDate); checkCalculation(item.calculation);
+      if (JSON.stringify(item.lines) !== JSON.stringify(item.calculation.lines)) fail('Las líneas del presupuesto no coinciden con su cálculo.');
+    });
+    const reservedTotals = Object.create(null);
+    const orderQuotes = new Set();
+    candidate.orders.forEach(item => {
+      storedId(item.clientId); storedId(item.quoteId);
+      if (!clients.has(item.clientId) || !quotes.has(item.quoteId) || !ORDER_STATUSES.includes(item.status) || typeof item.consumed !== 'boolean') fail('Hay un pedido inválido.');
+      if (orderQuotes.has(item.quoteId)) fail('Un presupuesto está asociado a más de un pedido.');
+      orderQuotes.add(item.quoteId);
+      storedDate(item.date); storedDate(item.deliveryDate); checkCalculation(item.calculation);
+      item.dueDate = item.dueDate == null || item.dueDate === '' ? '' : storedDate(item.dueDate, 'el vencimiento');
+      if (item.consumedDate !== undefined) storedDate(item.consumedDate, 'el consumo');
+      if (item.actualMaterialCost !== undefined) storedNumber(item.actualMaterialCost, 'el costo real de materiales');
+      if (item.deliveryDate < item.date || (item.dueDate && item.dueDate < item.date)) fail('Las fechas del pedido no pueden ser anteriores a su creación.');
+      item.note = noteText(item.note);
+      const quote = quotes.get(item.quoteId);
+      if (quote.status !== 'Aceptado' || quote.clientId !== item.clientId || JSON.stringify(quote.calculation) !== JSON.stringify(item.calculation) || JSON.stringify(item.lines) !== JSON.stringify(item.calculation.lines)) fail('Un pedido no coincide con su presupuesto aceptado.');
+      if (!Array.isArray(item.actualMaterials) || !Array.isArray(item.reservedMaterials)) fail('Los consumos o reservas del archivo son inválidos.');
+      if (['Listo', 'Entregado'].includes(item.status) && !item.consumed) fail('Un pedido terminado no tiene consumo registrado.');
+      if (item.consumed && !item.actualMaterials.length) fail('Hay un pedido consumido sin detalle de materiales.');
+      item.actualMaterials.forEach(line => {
+        storedId(line.materialId);
+        if (!mats.has(line.materialId)) fail('Hay un consumo de material desconocido.');
+        ['quantity', 'costUnit', 'total'].forEach(key => storedNumber(line[key], key));
+      });
+      if (item.reservedMaterials.length && (!candidate.settings.reservationsEnabled || item.consumed || item.status === 'Cancelado')) fail('El archivo contiene una reserva incompatible con el estado del pedido.');
+      item.reservedMaterials.forEach(line => {
+        storedId(line.materialId);
+        if (!mats.has(line.materialId)) fail('Una reserva tiene un material desconocido.');
+        storedNumber(line.quantity, 'la reserva', 0);
+        reservedTotals[line.materialId] = (reservedTotals[line.materialId] || 0) + line.quantity;
+      });
+    });
+    candidate.quotes.forEach(item => { if (item.status === 'Aceptado' && !orderQuotes.has(item.id)) fail('Un presupuesto aceptado no tiene pedido.'); });
+    candidate.materials.forEach(item => { if ((reservedTotals[item.id] || 0) > item.stock + EPS) fail('El archivo reserva más material del disponible.'); });
+    const paid = Object.create(null);
+    candidate.payments.forEach(item => {
+      storedId(item.orderId);
+      if (!orders.has(item.orderId) || orders.get(item.orderId).status === 'Cancelado') fail('El archivo contiene un pago sin pedido activo.');
+      storedDate(item.date); storedNumber(item.amount, 'el pago', 0.01);
+      paid[item.orderId] = money((paid[item.orderId] || 0) + item.amount);
+    });
+    candidate.orders.forEach(item => { if ((paid[item.id] || 0) > item.calculation.saleTotal + 0.001) fail('Los pagos superan el total de un pedido.'); });
+    const movementSums = Object.create(null);
+    candidate.movements.forEach(item => {
+      storedId(item.materialId);
+      if (!mats.has(item.materialId) || !['entrada', 'ajuste', 'consumo'].includes(item.type)) fail('El archivo tiene un movimiento inválido.');
+      storedDate(item.date); storedNumber(item.quantity, 'el movimiento', -100000000000);
+      if ((item.type === 'entrada' && item.quantity <= 0) || (item.type === 'consumo' && item.quantity >= 0)) fail('Un movimiento tiene un signo inválido.');
+      if (item.orderId !== undefined) {
+        storedId(item.orderId);
+        if (!orders.has(item.orderId)) fail('Un movimiento refiere a un pedido inexistente.');
+      }
+      movementSums[item.materialId] = qty((movementSums[item.materialId] || 0) + item.quantity);
+    });
+    candidate.materials.forEach(item => { if (Math.abs((movementSums[item.id] || 0) - item.stock) > EPS) fail('El stock del archivo no coincide con sus movimientos.'); });
+    candidate.activity.forEach(item => storedDate(item.date, 'la actividad'));
+    return copy(candidate);
+  }
+  const api = {
+    demoDate: TODAY,
+    getState: () => copy(state),
+    getStorageStatus: () => copy(storage),
+    getStock,
+    getBalance: balance,
+    getClientBalance(clientId) {
+      client(clientId);
+      return money(state.orders.filter(item => item.clientId === clientId).reduce((sum, item) => sum + balance(item.id), 0));
+    },
+    calculateQuote: input => copy(calculateQuote(input)),
+    createQuote: input => transact(() => createQuoteInternal(input || {})),
+    acceptQuote: quoteId => transact(() => acceptQuoteInternal(quoteId)),
+    setQuoteStatus(quoteId, status) {
+      return transact(() => {
+        const item = state.quotes.find(quote => quote.id === quoteId) || fail('No se encontró el presupuesto.');
+        if (item.status === 'Aceptado' || !['Borrador', 'Enviado'].includes(status)) fail('Ese cambio de estado no está disponible.');
+        item.status = status;
+        log('Presupuesto actualizado', item.number + ' · ' + status);
+        return item;
+      });
+    },
+    setSettings(input) {
+      return transact(() => {
+        if (input.laborRate != null) state.settings.laborRate = finite(input.laborRate, 'el valor de la hora');
+        if (input.markupPct != null) state.settings.markupPct = finite(input.markupPct, 'el recargo', 0, 1000);
+        return state.settings;
+      });
+    },
+    setReservations(enabled) {
+      return transact(() => {
+        if (typeof enabled !== 'boolean') fail('Indicá si las reservas están activadas.');
+        state.settings.reservationsEnabled = enabled;
+        if (!enabled) state.orders.forEach(item => { item.reservedMaterials = []; item.reservationStatus = item.consumed ? 'Consumido' : 'Sin reserva'; });
+        else autoReserve();
+        log(enabled ? 'Reservas activadas' : 'Reservas desactivadas', enabled ? 'Se intentó reservar cada pedido abierto según su fecha.' : 'Las existencias físicas no cambiaron.');
+        return state;
+      });
+    },
+    reserveOrder(orderId) {
+      return transact(() => { const item = order(orderId); reserveInternal(item, true); log('Materiales reservados', item.number); return item; });
+    },
+    releaseOrder(orderId) {
+      return transact(() => { const item = order(orderId); item.reservedMaterials = []; item.reservationStatus = item.consumed ? 'Consumido' : 'Sin reserva'; log('Reserva liberada', item.number); return item; });
+    },
+    upsertMaterial(input) {
+      return transact(() => {
+        input = input || {};
+        const existing = input.id ? material(input.id) : null;
+        const name = str(input.name);
+        const unit = str(input.unit);
+        if (!name || !unit) fail('Completá el nombre y la unidad del material.');
+        const cost = money(finite(input.cost, 'el costo del material'));
+        const minimum = qty(finite(input.min == null ? 0 : input.min, 'el stock mínimo'));
+        if (existing && unit !== existing.unit && state.movements.some(item => item.materialId === existing.id)) fail('La unidad de un material con movimientos no se puede cambiar. Creá otro material.');
+        if (existing && input.stock != null && Math.abs(Number(input.stock) - existing.stock) > EPS) fail('Para modificar existencias utilizá Registrar movimiento.');
+        const initial = existing ? existing.stock : qty(finite(input.stock == null ? 0 : input.stock, 'el stock inicial'));
+        const item = { id: existing ? existing.id : id('mat'), name, category: str(input.category, 'Insumos'), color: str(input.color), width: str(input.width), unit, cost, stock: initial, min: minimum };
+        if (existing) Object.assign(existing, item); else {
+          state.materials.push(item);
+          if (initial > 0) state.movements.unshift({ id: id('mov'), date: TODAY, materialId: item.id, type: 'entrada', quantity: initial, reason: 'Stock inicial' });
+        }
+        log(existing ? 'Material actualizado' : 'Material incorporado', name);
+        return existing || item;
+      });
+    },
+    addMovement(input) {
+      return transact(() => {
+        const item = material(input.materialId);
+        if (!['entrada', 'ajuste'].includes(input.type)) fail('Seleccioná un tipo de movimiento válido.');
+        const amount = qty(finite(input.quantity, 'la cantidad del movimiento', input.type === 'entrada' ? 0.0001 : -100000000000));
+        if (!amount) fail('La cantidad del movimiento no puede ser cero.');
+        const reason = str(input.reason);
+        if (!reason) fail('Indicá el motivo del movimiento.');
+        const finalStock = qty(item.stock + amount);
+        if (finalStock < -EPS) fail('El ajuste dejaría el stock físico en negativo.');
+        if (finalStock + EPS < getStock(item.id).reserved) fail('El ajuste afectaría material reservado. Liberá las reservas correspondientes primero.');
+        item.stock = Math.max(0, finalStock);
+        const result = { id: id('mov'), date: TODAY, materialId: item.id, type: input.type, quantity: amount, reason };
+        state.movements.unshift(result);
+        autoReserve();
+        log(input.type === 'entrada' ? 'Ingreso de materiales' : 'Stock ajustado', item.name + ' · ' + amount + ' ' + item.unit);
+        return result;
+      });
+    },
+    upsertRecipe(input) {
+      return transact(() => {
+        input = input || {};
+        const existing = input.id ? state.recipes.find(item => item.id === input.id) || fail('No se encontró la receta.') : null;
+        const name = str(input.name);
+        if (!name || !Array.isArray(input.materials) || !input.materials.length) fail('Completá el nombre de la receta y al menos un material.');
+        const used = new Set();
+        const components = input.materials.map(line => {
+          material(line.materialId);
+          if (used.has(line.materialId)) fail('Un material no puede repetirse en la misma receta.');
+          used.add(line.materialId);
+          return { materialId: line.materialId, qty: qty(finite(line.qty, 'la cantidad por unidad', 0.0001)), wastePct: finite(line.wastePct == null ? 0 : line.wastePct, 'la merma', 0, 100) };
+        });
+        const item = { id: existing ? existing.id : id('recipe'), name, category: ['Remeras', 'Banderas', 'Otro'].includes(input.category) ? input.category : 'Otro', variant: str(input.variant), description: str(input.description), materials: components, setupMinutes: finite(input.setupMinutes == null ? 0 : input.setupMinutes, 'la preparación', 0, 100000), unitMinutes: finite(input.unitMinutes == null ? 0 : input.unitMinutes, 'el tiempo por unidad', 0, 100000) };
+        if (existing) Object.assign(existing, item); else state.recipes.push(item);
+        log(existing ? 'Receta actualizada' : 'Artículo incorporado', name + (item.variant ? ' · ' + item.variant : ''));
+        return existing || item;
+      });
+    },
+    upsertClient(input) {
+      return transact(() => {
+        input = input || {};
+        const existing = input.id ? client(input.id) : null;
+        const name = str(input.name);
+        if (!name) fail('Completá el nombre del cliente.');
+        const item = { id: existing ? existing.id : id('client'), name, contact: str(input.contact), phone: str(input.phone), email: str(input.email), initials: name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() };
+        if (existing) Object.assign(existing, item); else state.clients.push(item);
+        log(existing ? 'Cliente actualizado' : 'Cliente agregado', name);
+        return existing || item;
+      });
+    },
+    updateOrderDetails(orderId, input) {
+      return transact(() => {
+        const item = order(orderId);
+        input = input || {};
+        const deliveryDate = input.deliveryDate === undefined ? item.deliveryDate : date(input.deliveryDate, 'la entrega');
+        const dueDate = input.dueDate === undefined ? (item.dueDate || '') : (input.dueDate === '' || input.dueDate == null ? '' : date(input.dueDate, 'el vencimiento'));
+        const note = input.note === undefined ? item.note : noteText(input.note);
+        if (deliveryDate < item.date) fail('La entrega prevista no puede ser anterior a la creación del pedido.');
+        if (dueDate && dueDate < item.date) fail('El vencimiento no puede ser anterior a la creación del pedido.');
+        item.deliveryDate = deliveryDate;
+        item.dueDate = dueDate;
+        item.note = note;
+        log('Datos del pedido actualizados', item.number + ' · Fechas y observaciones');
+        return item;
+      });
+    },
+    setOrderStatus(orderId, status) {
+      return transact(() => {
+        const item = order(orderId);
+        if (status === item.status) return item;
+        if (status === 'Cancelado') fail('Utilizá Cancelar pedido para registrar esta operación.');
+        if (!ORDER_STATUSES.includes(status) || item.status === 'Cancelado') fail('Ese cambio de estado no está disponible.');
+        if (ORDER_STATUSES.indexOf(status) !== ORDER_STATUSES.indexOf(item.status) + 1) fail('Los estados deben avanzar en orden: Confirmado, En producción, Listo y Entregado.');
+        if (['Listo', 'Entregado'].includes(status) && !item.consumed) fail('Registrá el consumo real de materiales antes de marcar el pedido como listo.');
+        item.status = status;
+        log('Pedido actualizado', item.number + ' · ' + status);
+        return item;
+      });
+    },
+    cancelOrder(orderId) {
+      return transact(() => {
+        const item = order(orderId);
+        if (item.status === 'Cancelado') return item;
+        if (item.status === 'Entregado') fail('Esta demo no permite cancelar un pedido entregado.');
+        if (state.payments.some(payment => payment.orderId === item.id)) fail('Tiene pagos registrados; la devolución debe resolverse antes de cancelar. En esta demo podés cancelar pedidos sin pagos.');
+        item.status = 'Cancelado';
+        item.reservedMaterials = [];
+        item.reservationStatus = item.consumed ? 'Consumido' : 'Sin reserva';
+        autoReserve();
+        log('Pedido cancelado', item.number + (item.consumed ? ' · El consumo registrado se conserva.' : ' · Reserva liberada.'));
+        return item;
+      });
+    },
+    consumeOrder: (orderId, actualsArray) => transact(() => consumeInternal(orderId, actualsArray)),
+    addPayment: input => transact(() => addPaymentInternal(input || {})),
+    exportData: () => JSON.stringify(state, null, 2),
+    importData(text) {
+      if (typeof text !== 'string' || text.length > 5 * 1024 * 1024) fail('Seleccioná una copia JSON de la demo de hasta 5 MB.');
+      let candidate;
+      try { candidate = JSON.parse(text); } catch (error) { fail('El archivo no contiene JSON válido.'); }
+      const validated = validateDataset(candidate);
+      return transact(() => { state = validated; log('Copia restaurada', 'Se importaron los datos de la demo.'); return state; });
+    },
+    reset() { state = seed(); persist(); return copy(state); }
+  };
+  function seed() {
+    seeding = true;
+    state = { version: 1, settings: { reservationsEnabled: false, laborRate: 4500, markupPct: 45 }, materials: [], recipes: [], clients: [], quotes: [], orders: [], payments: [], movements: [], activity: [] };
+    const materialRows = [
+      ['mat-jersey-blanco', 'Jersey algodón 24/1 · blanco', 'Telas', 'Blanco', '1,60 m', 'm', 8400, 150, 35],
+      ['mat-jersey-negro', 'Jersey algodón 24/1 · negro', 'Telas', 'Negro', '1,60 m', 'm', 8900, 80, 25],
+      ['mat-poliester', 'Poliéster para banderas', 'Telas', 'Blanco', '1,60 m', 'm', 4300, 30, 25],
+      ['mat-rib-blanco', 'Rib de algodón · blanco', 'Telas', 'Blanco', '0,80 m', 'm', 5800, 4, 5],
+      ['mat-rib-negro', 'Rib de algodón · negro', 'Telas', 'Negro', '0,80 m', 'm', 6200, 10, 3],
+      ['mat-hilo', 'Hilo de poliéster', 'Insumos', 'Neutro', '', 'm', 8, 5000, 700],
+      ['mat-etiqueta', 'Etiqueta de composición', 'Avíos', '', '', 'u', 120, 450, 80],
+      ['mat-bolsa', 'Bolsa individual', 'Embalaje', '', '', 'u', 80, 420, 80],
+      ['mat-ojal', 'Ojal metálico', 'Avíos', 'Plata', '', 'u', 170, 70, 20],
+      ['mat-cinta', 'Cinta de refuerzo', 'Insumos', 'Blanco', '', 'm', 650, 120, 20]
+    ];
+    materialRows.forEach(row => {
+      const [materialId, name, category, color, width, unit, cost, stock, min] = row;
+      state.materials.push({ id: materialId, name, category, color, width, unit, cost, stock, min });
+      state.movements.push({ id: 'opening-' + materialId, date: '2026-12-01', materialId, type: 'entrada', quantity: stock, reason: 'Existencia inicial de demostración' });
+    });
+    const shirtMaterials = (black, consumption) => [
+      { materialId: black ? 'mat-jersey-negro' : 'mat-jersey-blanco', qty: consumption, wastePct: 8 },
+      { materialId: black ? 'mat-rib-negro' : 'mat-rib-blanco', qty: 0.06, wastePct: 5 },
+      { materialId: 'mat-hilo', qty: 14, wastePct: 5 },
+      { materialId: 'mat-etiqueta', qty: 1, wastePct: 0 },
+      { materialId: 'mat-bolsa', qty: 1, wastePct: 0 }
+    ];
+    [
+      ['rec-remera-m', 'M · blanca', false, 0.8],
+      ['rec-remera-l', 'L · blanca', false, 0.9],
+      ['rec-remera-xl', 'XL · blanca', false, 1.05],
+      ['rec-remera-negra-m', 'M · negra', true, 0.8],
+      ['rec-remera-negra-l', 'L · negra', true, 0.9]
+    ].forEach(row => state.recipes.push({ id: row[0], name: 'Remera clásica', category: 'Remeras', variant: row[1], description: 'Receta ilustrativa de confección. Consumos y tiempos a validar con el taller. Personalización cotizable como cargo adicional.', materials: shirtMaterials(row[2], row[3]), setupMinutes: 35, unitMinutes: 18 }));
+    state.recipes.push({ id: 'rec-bandera-90', name: 'Bandera institucional', category: 'Banderas', variant: '90 × 150 cm', description: 'Medida estándar de demostración. Incluye confección y terminaciones; impresión cotizable como cargo adicional.', materials: [{ materialId: 'mat-poliester', qty: 0.95, wastePct: 5 }, { materialId: 'mat-hilo', qty: 7, wastePct: 5 }, { materialId: 'mat-ojal', qty: 2, wastePct: 0 }, { materialId: 'mat-cinta', qty: 3, wastePct: 0 }, { materialId: 'mat-bolsa', qty: 1, wastePct: 0 }], setupMinutes: 25, unitMinutes: 14 });
+    state.recipes.push({ id: 'rec-bandera-150', name: 'Bandera institucional', category: 'Banderas', variant: '150 × 250 cm', description: 'Ejemplo de una medida grande. El stock agregado no garantiza una pieza continua; verificar antes de cortar.', materials: [{ materialId: 'mat-poliester', qty: 2.6, wastePct: 5 }, { materialId: 'mat-hilo', qty: 12, wastePct: 5 }, { materialId: 'mat-ojal', qty: 4, wastePct: 0 }, { materialId: 'mat-cinta', qty: 8, wastePct: 0 }, { materialId: 'mat-bolsa', qty: 1, wastePct: 0 }], setupMinutes: 30, unitMinutes: 24 });
+    state.clients = [
+      { id: 'cli-ateneo', name: 'Ateneo Norte', contact: 'Lucía Fernández', phone: '', email: 'contacto@ateneo.example', initials: 'AN' },
+      { id: 'cli-cafe', name: 'Café Sur', contact: 'Tomás Ríos', phone: '', email: 'hola@cafesur.example', initials: 'CS' },
+      { id: 'cli-colegio', name: 'Colegio Horizonte', contact: 'Marina Díaz', phone: '', email: 'administracion@horizonte.example', initials: 'CH' },
+      { id: 'cli-ronda', name: 'Taller Ronda', contact: 'Sofía Pérez', phone: '', email: 'hola@ronda.example', initials: 'TR' },
+      { id: 'cli-club', name: 'Club del Parque', contact: 'Diego Luna', phone: '', email: 'pedidos@clubparque.example', initials: 'CP' }
+    ];
+    const jobs = [
+      { id: 'order-ateneo', quoteId: 'quote-ateneo', number: 'P-2401', clientId: 'cli-ateneo', date: '2026-12-08', deliveryDate: '2026-12-16', lines: [{ recipeId: 'rec-remera-m', qty: 24 }, { recipeId: 'rec-remera-l', qty: 12 }], extraCost: 18000, status: 'Confirmado', paidRatio: 0.4, note: '36 remeras para el equipo. Diseño frontal acordado.' },
+      { id: 'order-cafe', quoteId: 'quote-cafe', number: 'P-2402', clientId: 'cli-cafe', date: '2026-12-07', deliveryDate: '2026-12-13', lines: [{ recipeId: 'rec-remera-negra-m', qty: 20 }], extraCost: 12000, status: 'En producción', paidRatio: 0.5, note: 'Uniformes negros. Confirmar prueba antes de personalizar.' },
+      { id: 'order-colegio', quoteId: 'quote-colegio', number: 'P-2403', clientId: 'cli-colegio', date: '2026-12-04', deliveryDate: '2026-12-12', lines: [{ recipeId: 'rec-bandera-90', qty: 8 }], extraCost: 22000, status: 'Listo', paidRatio: 0.7, note: 'Banderas para el acto de cierre. Retira por el taller.' },
+      { id: 'order-ronda', quoteId: 'quote-ronda', number: 'P-2404', clientId: 'cli-ronda', date: '2026-12-02', deliveryDate: '2026-12-09', lines: [{ recipeId: 'rec-remera-xl', qty: 12 }], extraCost: 8000, status: 'Entregado', paidRatio: 1, note: 'Pedido entregado y abonado.' },
+      { id: 'order-club', quoteId: 'quote-club', number: 'P-2405', clientId: 'cli-club', date: '2026-12-10', deliveryDate: '2026-12-20', lines: [{ recipeId: 'rec-bandera-150', qty: 14 }], extraCost: 45000, status: 'Confirmado', paidRatio: 0, note: 'Hay que reponer tela y cinta antes de producir.' }
+    ];
+    jobs.forEach((job, index) => {
+      const quote = createQuoteInternal({ ...job, validUntil: '2026-12-18', status: 'Enviado' }, { id: job.quoteId, number: 'PR-' + (1031 + index), date: job.date });
+      const item = acceptQuoteInternal(quote.id, { id: job.id, number: job.number, date: job.date });
+      if (['Listo', 'Entregado'].includes(job.status)) {
+        consumeInternal(item.id);
+        item.consumedDate = job.status === 'Entregado' ? '2026-12-09' : '2026-12-10';
+        state.movements.filter(movement => movement.orderId === item.id).forEach(movement => { movement.date = item.consumedDate; });
+      }
+      item.status = job.status;
+      item.dueDate = job.deliveryDate;
+      if (job.paidRatio > 0) addPaymentInternal({ orderId: item.id, amount: money(item.calculation.saleTotal * job.paidRatio), date: job.status === 'Entregado' ? '2026-12-09' : '2026-12-10', method: 'Transferencia', note: job.paidRatio === 1 ? 'Pago completo' : 'Seña de demostración' }, { id: 'pay-' + (index + 1) });
+    });
+    createQuoteInternal({ clientId: 'cli-ateneo', lines: [{ recipeId: 'rec-remera-negra-l', qty: 40 }], extraCost: 26000, status: 'Enviado', validUntil: '2026-12-17', deliveryDate: '2026-12-23', note: 'Segunda tanda para eventos de verano.' }, { id: 'quote-extra-remeras', number: 'PR-1036', date: '2026-12-10' });
+    createQuoteInternal({ clientId: 'cli-club', lines: [{ recipeId: 'rec-bandera-150', qty: 20 }], extraCost: 60000, status: 'Borrador', validUntil: '2026-12-18', deliveryDate: '2026-12-26', note: 'Ejemplo con faltantes: probar el cálculo de materiales.' }, { id: 'quote-extra-banderas', number: 'PR-1037', date: TODAY });
+    createQuoteInternal({ clientId: 'cli-colegio', lines: [{ recipeId: 'rec-remera-l', qty: 15 }, { recipeId: 'rec-remera-xl', qty: 15 }], extraCost: 20000, status: 'Enviado', validUntil: '2026-12-18', deliveryDate: '2026-12-22', note: 'Remeras para docentes. Pendiente de aprobación.' }, { id: 'quote-extra-colegio', number: 'PR-1038', date: TODAY });
+    state.activity = state.activity.slice(0, 12);
+    seeding = false;
+    return copy(state);
+  }
+  try {
+    const saved = root.localStorage && root.localStorage.getItem(KEY);
+    if (saved) state = validateDataset(JSON.parse(saved));
+    else { state = seed(); persist(); }
+  } catch (error) {
+    state = seed();
+    storage = { persistent: false, message: 'Se cargaron los ejemplos de la demo. Podés exportar una copia de tus cambios.' };
+  }
+  root.Trama = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>(()=>{
+'use strict';
+const T=window.Trama;
+const ui={page:'home',query:'',filter:'Todos',mobile:false,draft:null,recipe:null,modalContext:null};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Number(v)||0;
+const fmt=new Intl.NumberFormat('es-AR',{maximumFractionDigits:4});
+const num=v=>fmt.format(n(v));
+const money=(v,d=2)=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:0,maximumFractionDigits:d}).format(n(v));
+const date=v=>v?new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(String(v).slice(0,10)+'T12:00:00')):'Sin fecha';
+const shortDate=v=>v?new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short'}).format(new Date(String(v).slice(0,10)+'T12:00:00')):'Sin fecha';
+const today=T.demoDate||'2026-12-11';
+const addDays=(d,count)=>{let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+count);return x.toISOString().slice(0,10)};
+const paths={
+ home:'M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9',
+ quote:'M7 3h8l4 4v14H5V3h2M14 3v5h5M8 12h8M8 16h5',
+ orders:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12h8M8 16h5',
+ stock:'m3 7 9-4 9 4-9 4-9-4m0 0v10l9 4 9-4V7M12 11v10M7.5 5 16 9',
+ recipes:'M4 4h6c2 0 2 1 2 2 0-1 0-2 2-2h6v16h-6c-2 0-2 1-2 1s0-1-2-1H4V4m8 2v15M7 8h2m-2 4h2m6-4h2m-2 4h2',
+ users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M15 3a4 4 0 0 1 0 8m7 10v-2a4 4 0 0 0-3-3.87M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+ settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',
+ plus:'M12 5v14M5 12h14',close:'m6 6 12 12M6 18 18 6',search:'M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15',
+ check:'m5 12 4 4L19 6',chevron:'m9 5 7 7-7 7',menu:'M4 6h16M4 12h16M4 18h16',help:'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4m.1 3h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
+ info:'M12 11v6m0-10h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',clock:'M12 7v5l3 2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',calendar:'M8 2v4m8-4v4M3 9h18M4 4h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1',
+ wallet:'M3 6h16v14H3V6m0 0V4h15m3 6h-6v6h6v-6m-3 3h.01',alert:'m12 3 10 18H2L12 3m0 6v5m0 3h.01',edit:'m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-4-4L5 15l-1 5',copy:'M8 8h13v13H8V8m8-3V2H2v14h3',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6v-7m11-2h.01',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',upload:'M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5',
+ reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7m10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6',lock:'M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4V10m8 4v3',spark:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7',
+ receipt:'M5 2v20l3-2 4 2 4-2 3 2V2l-3 2-4-2-4 2-3-2m4 6h6m-6 4h6m-6 4h3',scissors:'m8 8 12 12M8 16 20 4M5.5 3A3.5 3.5 0 1 0 5.5 10a3.5 3.5 0 0 0 0-7m0 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',
+ flag:'M5 21V3m0 1c5-5 9 5 15 0v10c-6 5-10-5-15 0',shirt:'m8 3-5 4 3 5 2-1v10h8V11l2 1 3-5-5-4c-1 3-7 3-8 0',history:'M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2',empty:'M4 7h16v14H4V7m-1 0 3-5h12l3 5M9 12h6',external:'M14 3h7v7m0-7-10 10M9 3H3v18h18v-6',mail:'M3 5h18v14H3V5m0 0 9 8 9-8',phone:'M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c-1 5-18-3-18-14z'};
+const icon=(name,cls='')=>`<svg class="icon ${esc(cls)}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.info}"></path></svg>`;
+const brandMark=()=>`<svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><path d="M4 5h17M4 10h17M10 5v17M15 5v17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>`;
+const productSvg=cat=>cat==='Banderas'?`<svg class="product-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M21 88V17M22 20c19-16 35 15 57-1v49c-23 15-39-15-57 1" fill="#ffffff55" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 27v35M46 29v36M57 29v36M68 27v35" stroke="currentColor" stroke-width="1" opacity=".28"/></svg>`:`<svg class="product-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="m33 16-23 16 14 24 11-6v34h32V50l11 6 13-24-23-16c-8 9-27 9-35 0Z" fill="#ffffff66" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 16c2 17 31 17 35 0M35 78h32M19 46l10-6m44 0 12 6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><path d="M43 41h16v16H43z" fill="currentColor" opacity=".12"/></svg>`;
+const btn=(text,action,style='',id='',ic='')=>`<button class="btn ${style}" type="button" data-action="${action}"${id?` data-id="${esc(id)}"`:''}>${ic?icon(ic,'sm'):''}${text}</button>`;
+const badge=(text,color='')=>`<span class="badge ${color}">${esc(text)}</span>`;
+const statusBadge=s=>badge(s,({'Confirmado':'blue','En producción':'amber','Listo':'green','Entregado':'green','Cancelado':'red','Aceptado':'green','Enviado':'blue','Borrador':''})[s]||'');
+const note=(text,type='neutral',ic='info')=>`<div class="note ${type}">${icon(ic)}<div>${text}</div></div>`;
+const empty=(title,description='',action='')=>`<div class="empty">${icon('empty')}<h3>${title}</h3><p>${description}</p>${action}</div>`;
+const client=(id,s=T.getState())=>s.clients.find(c=>c.id===id)||{name:'Cliente',initials:'CL'};
+const material=(id,s=T.getState())=>s.materials.find(m=>m.id===id);
+const initials=name=>String(name||'').split(/\s+/).slice(0,2).map(s=>s[0]||'').join('').toUpperCase();
+const active=o=>!['Entregado','Cancelado'].includes(o.status);
+const linesOf=x=>x.calculation?.lines||x.lines||[];
+const itemsText=x=>linesOf(x).map(l=>`${num(l.qty)} ${l.name||'artículos'}${l.variant?' · '+l.variant:''}`).join(', ');
+const safeText=v=>esc(v||'—');
+const options=(list,value)=>list.map(x=>`<option value="${esc(x.id)}"${x.id===value?' selected':''}>${esc(x.label||x.name)}</option>`).join('');
+const field=(label,id,value='',type='text',extra='',hint='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}" ${extra}>${hint?`<span class="hint">${hint}</span>`:''}</div>`;
+const duration=min=>min>=60?`${Math.floor(min/60)} h${Math.round(min%60)?' '+Math.round(min%60)+' min':''}`:`${num(min)} min`;
+const storageMessage=()=>{const st=T.getStorageStatus?.();return st?.persistent===false?'Cambios solo durante esta sesión':'Cambios guardados en este navegador'};
+
+function pageHead(title,subtitle,actions='',eyebrow='MI TALLER'){return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1 tabindex="-1" id="page-title">${title}</h1><p>${subtitle}</p></div><div class="actions">${actions}</div></div>`}
+function render(){
+ const s=T.getState();
+ const nav=[['home','home','Resumen'],['quotes','quote','Presupuestos'],['orders','orders','Pedidos'],['stock','stock','Materiales y stock'],['recipes','recipes','Artículos y recetas'],['accounts','wallet','Cuentas corrientes']];
+ const titles={home:'Resumen',quotes:'Presupuestos',orders:'Pedidos',stock:'Materiales y stock',recipes:'Artículos y recetas',accounts:'Cuentas corrientes',settings:'Configuración y alcance'};
+ $('app').innerHTML=`<button class="mobile-backdrop ${ui.mobile?'visible':''}" data-action="menu-close" aria-label="Cerrar menú"></button><aside class="sidebar ${ui.mobile?'open':''}" aria-label="Navegación principal"><div class="brand"><span class="brand-mark">${brandMark()}</span><div><div class="brand-name">trama</div><div class="brand-sub">gestión textil</div></div></div><div class="nav-section">Tu espacio de trabajo</div><nav class="nav-list">${nav.map(([id,ic,label])=>`<button class="nav-btn ${ui.page===id?'active':''}" data-nav="${id}"${ui.page===id?' aria-current="page"':''}>${icon(ic)}<span>${label}</span>${id==='orders'?`<span class="nav-count">${s.orders.filter(active).length}</span>`:''}</button>`).join('')}<div style="height:14px"></div><button class="nav-btn ${ui.page==='settings'?'active':''}" data-nav="settings">${icon('settings')}<span>Configuración y alcance</span></button></nav><div class="sidebar-bottom"><div class="sidebar-feature"><div class="feature-row"><strong>Reservas de materiales</strong><button class="switch" role="switch" aria-label="Activar o desactivar reservas opcionales" aria-checked="${s.settings.reservationsEnabled}" data-action="toggle-reservations"></button></div><p>${s.settings.reservationsEnabled?'Adicional activo · materiales comprometidos por pedido.':'Adicional opcional · probá la diferencia en esta demo.'}</p></div><div class="owner"><div class="avatar dark">DT</div><div><div class="owner-name">Dueño del taller</div><div class="owner-role">Usuario único · demostración</div></div></div></div></aside><div class="main-shell"><header class="topbar"><div class="breadcrumb"><button class="icon-btn mobile-toggle" data-action="menu" aria-label="Abrir menú">${icon('menu')}</button><span class="desktop-crumb">Mi taller</span><span class="desktop-crumb">/</span><strong>${titles[ui.page]}</strong></div><div class="topbar-right"><span class="demo-pill">DEMO INTERACTIVA</span><button class="text-btn" data-action="guide">${icon('help','sm')}Cómo probarla</button><div class="avatar">DT</div></div></header><main class="content" id="main-content">${renderPage(s)}<footer class="app-footer"><span>Trama · Datos y valores ficticios · ${storageMessage()}</span><button class="text-btn" data-nav="settings">Ver alcance de la propuesta</button></footer></main></div>`;
+ if(ui.page==='quotes'&&ui.draft) updateCalculation();
+}
+function renderPage(s){return ({home:renderHome,quotes:renderQuotes,orders:renderOrders,stock:renderStock,recipes:renderRecipes,accounts:renderAccounts,settings:renderSettings})[ui.page](s)}
+function navigate(page){ui.page=page;ui.query='';ui.filter='Todos';ui.mobile=false;render();window.scrollTo({top:0,behavior:'instant'})}
+function stat(label,value,noteText,ic,alert=false){return `<div class="card stat ${alert?'alert':''}"><div class="stat-top"><span class="stat-label">${label}</span><span class="stat-icon">${icon(ic,'sm')}</span></div><div class="stat-value money">${value}</div><p class="stat-note">${noteText}</p></div>`}
+
+function renderHome(s){
+ const pending=s.orders.filter(active), balance=s.orders.reduce((a,o)=>a+T.getBalance(o.id),0),quotes=s.quotes.filter(q=>q.status!=='Aceptado'),low=s.materials.filter(m=>T.getStock(m.id).available<=m.min);
+ const agenda=[...pending].sort((a,b)=>String(a.deliveryDate).localeCompare(String(b.deliveryDate))).slice(0,4);
+ return `${pageHead('Tu taller, en orden.','Una mirada a tus trabajos, materiales y cobros.',btn('Nuevo presupuesto','new-quote','primary','','plus'),'VIERNES 11 DE DICIEMBRE · DEMOSTRACIÓN')}<div class="grid four">${stat('Pedidos en marcha',pending.length,`${s.orders.filter(o=>o.status==='En producción').length} en producción`,'orders')}${stat('Saldo por cobrar',money(balance,0),`${s.clients.filter(c=>T.getClientBalance(c.id)>0).length} clientes con saldo pendiente`,'wallet')}${stat('Presupuestos abiertos',quotes.length,'Listos para revisar y confirmar','quote')}${stat('Materiales en alerta',low.length,s.settings.reservationsEnabled?'Según disponibilidad con reservas':'Según stock físico registrado','stock',true)}</div><div class="welcome section-gap"><div><h2>De la tela al pedido.</h2><p>Recorré un taller en funcionamiento: calculá un trabajo, registrá sus materiales y seguí cada cobro.</p></div>${btn('Explorar el recorrido','guide','','','spark')}</div><div class="grid dashboard section-gap"><section class="card"><div class="card-head"><div><h2>Pedidos en marcha</h2><p>Lo próximo que sale de tu taller.</p></div><button class="text-btn" data-nav="orders">Ver todos</button></div>${ordersTable(pending.slice(0,5),s,true)}</section><section class="card"><div class="card-head"><h2>Próximas entregas</h2>${icon('calendar')}</div><div class="card-body">${agenda.length?agenda.map(o=>{const d=new Date(o.deliveryDate+'T12:00:00');return `<div class="list-row"><div class="date-square"><strong>${d.getDate()}</strong><span>${d.toLocaleDateString('es-AR',{month:'short'})}</span></div><div class="grow"><strong>${esc(client(o.clientId,s).name)}</strong><p>${esc(o.number)} · ${num(linesOf(o).reduce((a,l)=>a+l.qty,0))} unidades</p></div><button class="icon-btn" data-action="order-detail" data-id="${o.id}" aria-label="Ver pedido ${esc(o.number)}">${icon('chevron','sm')}</button></div>`}).join(''):empty('Sin entregas pendientes','Los pedidos confirmados aparecerán acá.')}</div></section><section class="card"><div class="card-head"><div><h2>Materiales a revisar</h2><p>${s.settings.reservationsEnabled?'La disponibilidad descuenta las reservas.':'Stock real registrado, sin comprometer pedidos.'}</p></div><button class="text-btn" data-nav="stock">Ver stock</button></div><div class="card-body">${low.length?low.slice(0,3).map(m=>{const st=T.getStock(m.id);return `<div class="list-row"><span class="avatar orange">${icon(m.category==='Telas'?'scissors':'stock','sm')}</span><div class="grow"><strong>${esc(m.name)}</strong><p>Mínimo ${num(m.min)} ${esc(m.unit)}${m.width?' · ancho '+esc(m.width):''}</p></div><span class="badge amber">${num(st.available)} ${esc(m.unit)}</span><button class="icon-btn" data-action="movement" data-id="${m.id}" aria-label="Registrar ingreso de ${esc(m.name)}">${icon('plus','sm')}</button></div>`}).join(''):note('Todos los materiales están por encima del mínimo configurado.','success','check')}</div></section><section class="card"><div class="card-head"><h2>Actividad del taller</h2>${icon('history')}</div><div class="card-body">${s.activity.slice(0,4).map(a=>`<div class="activity-item"><span class="activity-symbol">${icon('check','sm')}</span><div><strong>${esc(a.title)}</strong><p>${esc(a.detail)}</p><time>${shortDate(a.date)}</time></div></div>`).join('')||'<p class="muted small">Tus cambios aparecerán acá.</p>'}</div></section></div><div class="section-gap"><div class="toolbar"><h2>Un recorrido para entenderlo</h2><span class="muted tiny">Probá, cambiá y volvé a empezar.</span></div>${walkthrough()}</div>`;
+}
+function walkthrough(){const steps=[['stock','stock','Conocé tus materiales','Revisá las telas, sus unidades y las recetas.'],['new-quote','quote','Prepará un presupuesto','Elegí artículos y cantidades. Mirá el cálculo.'],['quotes','orders','Confirmá el trabajo','Convertí el presupuesto en un pedido.'],['orders','scissors','Registrá el consumo','Ajustá lo utilizado y descontalo del stock.'],['accounts','wallet','Seguí los cobros','Cargá una seña y revisá el saldo.']];return `<div class="walkthrough">${steps.map(([action,ic,title,desc],i)=>`<button class="walk-step" ${action==='new-quote'?'data-action':'data-nav'}="${action}"><span class="walk-icon">${icon(ic)}</span><span class="step-number">PASO ${i+1}</span><strong>${title}</strong><p>${desc}</p></button>`).join('')}</div>`}
+
+function ordersTable(list,s,compact=false){if(!list.length)return empty('No hay pedidos en esta vista','Confirmá un presupuesto para crear tu primer trabajo.',btn('Crear presupuesto','new-quote','soft','','plus'));return `<div class="table-wrap"><table class="table"><thead><tr><th>Pedido / cliente</th>${compact?'':'<th class="hide-mobile">Trabajo</th>'}<th>Entrega</th><th>Estado</th>${compact?'':'<th class="right">Saldo</th>'}<th></th></tr></thead><tbody>${list.map(o=>`<tr><td><button class="table-link" data-action="order-detail" data-id="${o.id}">${esc(o.number)}</button><div class="sub">${esc(client(o.clientId,s).name)}</div></td>${compact?'':`<td class="hide-mobile"><div style="max-width:220px">${esc(itemsText(o))}</div></td>`}<td class="nowrap">${shortDate(o.deliveryDate)}${o.deliveryDate<today&&active(o)?'<div class="sub" style="color:var(--red)">Fecha superada</div>':''}</td><td>${statusBadge(o.status)}${compact?`<div class="progress-line"><span style="width:${({'Confirmado':25,'En producción':55,'Listo':85,'Entregado':100})[o.status]||0}%"></span></div>`:s.settings.reservationsEnabled&&active(o)&&!o.consumed?`<div class="sub">${o.reservedMaterials?.length?'Materiales reservados':'Sin reserva completa'}</div>`:''}</td>${compact?'':`<td class="right money">${money(T.getBalance(o.id))}<div class="sub">${T.getBalance(o.id)===0?'Saldado':'Pendiente'}</div></td>`}<td class="right"><button class="icon-btn" data-action="order-detail" data-id="${o.id}" aria-label="Abrir ${esc(o.number)}">${icon('chevron','sm')}</button></td></tr>`).join('')}</tbody></table></div>`}
+
+function renderQuotes(s){if(ui.draft)return renderQuoteBuilder(s);const list=s.quotes.filter(q=>(ui.filter==='Todos'||q.status===ui.filter)&&[q.number,client(q.clientId,s).name,itemsText(q)].join(' ').toLowerCase().includes(ui.query.toLowerCase()));return `${pageHead('Presupuestos','Calculá cada trabajo y guardá las condiciones acordadas.',btn('Nuevo presupuesto','new-quote','primary','','plus'))}<div class="toolbar">${searchBox('Buscar presupuesto o cliente')}<div class="pills">${['Todos','Borrador','Enviado','Aceptado'].map(f=>`<button class="pill ${ui.filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}</div></div><section class="card">${list.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Presupuesto</th><th>Cliente</th><th class="hide-mobile">Vigencia</th><th class="right">Total</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(q=>`<tr><td><button class="table-link" data-action="quote-detail" data-id="${q.id}">${esc(q.number)}</button><div class="sub">${shortDate(q.date)} · ${num(linesOf(q).reduce((a,l)=>a+l.qty,0))} unidades</div></td><td>${esc(client(q.clientId,s).name)}<div class="sub hide-mobile" style="max-width:245px">${esc(itemsText(q))}</div></td><td class="hide-mobile nowrap">${shortDate(q.validUntil)}</td><td class="right money strong">${money(q.calculation.saleTotal)}</td><td>${statusBadge(q.status)}</td><td><button class="icon-btn" data-action="quote-detail" data-id="${q.id}" aria-label="Ver ${esc(q.number)}">${icon('eye','sm')}</button></td></tr>`).join('')}</tbody></table></div>`:empty('Sin presupuestos para mostrar','Probá otro filtro o prepará una nueva propuesta.',btn('Crear presupuesto','new-quote','soft','','plus'))}</section><div class="section-gap">${note('Cada presupuesto conserva sus cantidades, costos y precio al guardarse. Crear uno no modifica el stock.')}</div>`}
+function searchBox(placeholder){return `<div class="search">${icon('search')}<input id="page-search" type="search" value="${esc(ui.query)}" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off"></div>`}
+function newQuote(){const s=T.getState();ui.draft={clientId:s.clients[0]?.id||'',lines:[{recipeId:s.recipes[0]?.id||'',qty:20}],markupPct:s.settings.markupPct,laborRate:s.settings.laborRate,extraCost:0,saleOverride:'',validUntil:addDays(today,10),deliveryDate:addDays(today,14),note:'Entrega a coordinar. Seña y saldo a acordar con el cliente.'};navigate('quotes')}
+function renderQuoteBuilder(s){const d=ui.draft;return `${pageHead('Un nuevo presupuesto','Elegí el trabajo. La receta hace el cálculo por vos.',btn('Volver al listado','quote-list','','','quote'),'PRESUPUESTOS / NUEVO')}<div class="grid main-aside"><div class="card" id="quote-form"><div class="form-section"><div class="section-label"><span class="section-icon">${icon('users','sm')}</span>Cliente y fechas</div><div class="form-grid"><div class="field span-2"><label for="quote-client">Cliente</label><select id="quote-client" required>${options(s.clients,d.clientId)}</select><button class="text-btn" data-action="client-new">${icon('plus','sm')}Agregar cliente</button></div>${field('Válido hasta','quote-valid',d.validUntil,'date','required')}${field('Entrega prevista','quote-delivery',d.deliveryDate,'date','required')}</div></div><div class="form-section"><div class="section-label"><span class="section-icon">${icon('shirt','sm')}</span>Artículos del trabajo</div><div id="quote-lines">${quoteLineMarkup(s)}</div><div style="margin-top:13px">${btn('Agregar artículo','quote-add-line','soft','','plus')}</div><div class="formula">Los consumos incluyen la merma de cada receta. La preparación se calcula una vez por variante; el tiempo de producción se multiplica por la cantidad.</div></div><div class="form-section"><div class="section-label"><span class="section-icon">${icon('settings','sm')}</span>Costos y precio</div><div class="form-grid">${field('Valor de mano de obra / hora','quote-labor',d.laborRate,'number','min="0" step="0.01" required')}${field('Otros costos del trabajo','quote-extra',d.extraCost,'number','min="0" step="0.01" required','Diseño, tercerización u otros cargos.')} ${field('Recargo sobre el costo (%)','quote-markup',d.markupPct,'number','min="0" max="1000" step="0.1" required','Es un recargo sobre el costo, no un margen sobre la venta.')}${field('Precio final manual (opcional)','quote-override',d.saleOverride,'number','min="0.01" step="0.01" placeholder="Usar el calculado"','Reemplaza el precio sugerido para este presupuesto.')}</div></div><div class="form-section"><div class="field"><label for="quote-note">Condiciones y observaciones</label><textarea id="quote-note" maxlength="1500">${esc(d.note)}</textarea><span class="hint">Este texto también aparecerá en el presupuesto para el cliente.</span></div></div></div><aside class="summary" id="quote-summary"></aside></div>`}
+function quoteLineMarkup(s){return ui.draft.lines.map((l,i)=>`<div class="quote-line"><div class="field"><label for="quote-recipe-${i}">Artículo / receta</label><select id="quote-recipe-${i}" data-qline="${i}" data-key="recipeId" required>${options(s.recipes.map(r=>({id:r.id,label:r.name+(r.variant?' · '+r.variant:'')})),l.recipeId)}</select></div><div class="field"><label for="quote-qty-${i}">Cantidad</label><input id="quote-qty-${i}" data-qline="${i}" data-key="qty" type="number" min="1" max="100000" step="1" required value="${l.qty}"></div><button class="icon-btn danger" data-action="quote-remove-line" data-id="${i}" aria-label="Quitar artículo ${i+1}" ${ui.draft.lines.length===1?'disabled':''}>${icon('trash','sm')}</button></div>`).join('')}
+function syncQuote(){if(!ui.draft||!$('quote-form'))return;const d=ui.draft;d.clientId=$('quote-client').value;d.validUntil=$('quote-valid').value;d.deliveryDate=$('quote-delivery').value;d.note=$('quote-note').value;d.laborRate=n($('quote-labor').value);d.extraCost=n($('quote-extra').value);d.markupPct=n($('quote-markup').value);d.saleOverride=$('quote-override').value===''?'':n($('quote-override').value);document.querySelectorAll('[data-qline]').forEach(e=>{d.lines[+e.dataset.qline][e.dataset.key]=e.dataset.key==='qty'?n(e.value):e.value})}
+function calculationInput(){const d={...ui.draft,lines:ui.draft.lines.map(l=>({...l}))};if(d.saleOverride==='')delete d.saleOverride;return d}
+function updateCalculation(){if(!$('quote-summary'))return;syncQuote();try{const c=T.calculateQuote(calculationInput());const s=T.getState();const shortages=c.materials.filter(m=>m.quantity>T.getStock(m.materialId).available);$('quote-summary').innerHTML=`<div class="card"><div class="total-box"><div class="label">PRECIO DE VENTA · ARS</div><div class="big money">${money(c.saleTotal)}</div><div class="tiny" style="color:#bfc8e3;margin-top:6px">${num(c.lines.reduce((a,l)=>a+l.qty,0))} unidades · ${ui.draft.saleOverride!==''?'precio manual':'recargo del '+num(c.markupPct)+'%'}</div></div><div class="card-body"><div class="summary-row"><span>Materiales</span><span class="money">${money(c.materialCost)}</span></div><div class="summary-row"><span>Mano de obra</span><span class="money">${money(c.laborCost)}</span></div><div class="summary-row"><span>Otros costos</span><span class="money">${money(c.extraCost)}</span></div><div class="summary-row total"><span>Costo estimado</span><span class="money">${money(c.costTotal)}</span></div><div class="summary-row ${c.profit>=0?'green':''}"><span>Resultado estimado</span><span class="money" style="${c.profit<0?'color:var(--red)':''}">${money(c.profit)}</span></div><div class="formula">${icon('clock','sm')} ${duration(c.laborMinutes)} de trabajo estimado.<br>Incluye los conceptos cargados; no representa la ganancia total del negocio.</div><div class="separator"></div><h3 style="font-size:14px;margin-bottom:5px">Materiales necesarios</h3>${c.materials.map(m=>{const st=T.getStock(m.materialId),short=m.quantity>st.available;return `<div class="mini-material"><div>${esc(m.name)}<small>${s.settings.reservationsEnabled?'Disponible':'Stock'}: ${num(st.available)} ${esc(m.unit)}</small></div><div class="quantity" style="${short?'color:var(--red)':''}">${num(m.quantity)} ${esc(m.unit)}${short?'<small style="color:var(--red)">Falta '+num(m.quantity-st.available)+'</small>':''}</div></div>`}).join('')}${shortages.length?`<div style="margin-top:13px">${note('Hay materiales a reponer. Podés guardar el presupuesto y resolverlos antes de producir.','warning','alert')}</div>`:''}<div style="margin-top:20px">${btn('Guardar presupuesto','quote-save','primary full','','check')}</div><p class="tiny muted" style="margin-top:10px;text-align:center">Guardar no descuenta ni reserva materiales.</p></div></div><p class="tiny muted" style="padding:13px 5px">Importes ficticios para explorar la demo. No representan el precio de desarrollo del sistema.</p>`}catch(e){$('quote-summary').innerHTML=`<div class="card pad">${note(esc(e.message),'warning','alert')}<p class="small muted" style="margin-top:14px">Completá los datos para ver el cálculo.</p></div>`}}
+
+function renderOrders(s){const list=s.orders.filter(o=>(ui.filter==='Todos'||o.status===ui.filter)&&[o.number,client(o.clientId,s).name,itemsText(o)].join(' ').toLowerCase().includes(ui.query.toLowerCase()));return `${pageHead('Cada trabajo, a su tiempo.','Del presupuesto aceptado a la entrega del pedido.',btn('Nuevo presupuesto','new-quote','primary','','plus'),'PEDIDOS')}<div class="toolbar">${searchBox('Buscar pedido o cliente')}<div class="filters"><label class="sr-only" for="status-filter">Estado del pedido</label><select id="status-filter">${['Todos','Confirmado','En producción','Listo','Entregado','Cancelado'].map(f=>`<option${f===ui.filter?' selected':''}>${f}</option>`).join('')}</select></div></div><div class="card">${ordersTable(list,s)}</div><div class="section-gap">${note(s.settings.reservationsEnabled?'Reservas activas: los pedidos confirmados pueden comprometer materiales. El stock físico baja únicamente al confirmar el consumo.':'Reservas desactivadas: los pedidos no comprometen materiales. El stock físico baja únicamente al confirmar el consumo.',s.settings.reservationsEnabled?'success':'neutral',s.settings.reservationsEnabled?'lock':'info')}</div>`}
+
+function renderStock(s){const list=s.materials.filter(m=>[m.name,m.category,m.color,m.width].join(' ').toLowerCase().includes(ui.query.toLowerCase())&&(ui.filter==='Todos'||(ui.filter==='En alerta'?T.getStock(m.id).available<=m.min:m.category===ui.filter)));const reserved=s.settings.reservationsEnabled;return `${pageHead('Materiales y stock','Telas e insumos, con cada entrada y salida registrada.',btn('Registrar movimiento','movement','','','plus')+btn('Nuevo material','material-new','primary','','stock'))}<div class="toolbar">${searchBox('Buscar tela, color o material')}<div class="pills">${['Todos','Telas','Insumos','Avíos','Embalaje','En alerta'].map(f=>`<button class="pill ${ui.filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}</div></div><div class="card">${list.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Material</th><th class="right">Stock físico</th>${reserved?'<th class="right">Reservado</th><th class="right">Disponible</th>':''}<th class="right hide-mobile">Costo / unidad</th><th>Situación</th><th></th></tr></thead><tbody>${list.map(m=>{const st=T.getStock(m.id);return `<tr><td><div class="cell-flex"><span class="avatar ${m.category==='Telas'?'':'teal'} hide-mobile">${icon(m.category==='Telas'?'scissors':'stock','sm')}</span><div><button class="table-link" data-action="material-edit" data-id="${m.id}">${esc(m.name)}</button><div class="sub">${[m.color,m.width?'Ancho '+m.width:'',m.category].filter(Boolean).map(esc).join(' · ')}</div></div></td><td class="right mono">${num(st.physical)} <span class="muted tiny">${esc(m.unit)}</span></td>${reserved?`<td class="right mono">${num(st.reserved)} <span class="muted tiny">${esc(m.unit)}</span></td><td class="right mono strong">${num(st.available)} <span class="muted tiny">${esc(m.unit)}</span></td>`:''}<td class="right money hide-mobile">${money(m.cost)}<div class="sub">por ${esc(m.unit)}</div></td><td>${st.available<=m.min?badge('Stock bajo','amber'):badge('Disponible','green')}<div class="sub">Mín. ${num(m.min)} ${esc(m.unit)}</div></td><td class="right"><div class="actions" style="justify-content:flex-end;flex-wrap:nowrap"><button class="icon-btn" data-action="movement" data-id="${m.id}" aria-label="Registrar movimiento de ${esc(m.name)}">${icon('plus','sm')}</button><button class="icon-btn hide-mobile" data-action="material-edit" data-id="${m.id}" aria-label="Editar ${esc(m.name)}">${icon('edit','sm')}</button></div></td></tr>`}).join('')}</tbody></table></div>`:empty('No encontramos materiales','Probá otra búsqueda o agregá un nuevo insumo.')}</div><div class="section-gap">${note(reserved?'Disponible = stock físico menos cantidades reservadas. Cada tela se controla según su ancho y su unidad.':'El stock mostrado es el físico registrado. Los materiales de pedidos pendientes todavía pueden usarse en otros trabajos.')}</div><section class="card section-gap"><div class="card-head"><div><h2>Últimos movimientos</h2><p>Cada cambio conserva su fecha, cantidad y motivo.</p></div>${icon('history')}</div><div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Material</th><th>Movimiento</th><th class="right">Cantidad</th><th class="hide-mobile">Motivo</th></tr></thead><tbody>${s.movements.slice(0,12).map(m=>`<tr><td class="nowrap">${shortDate(m.date)}</td><td>${esc(material(m.materialId,s)?.name||m.materialId)}</td><td>${badge(m.type,m.quantity<0?'amber':'green')}</td><td class="right mono" style="color:${m.quantity<0?'var(--amber)':'var(--green)'}">${m.quantity>0?'+':''}${num(m.quantity)} ${esc(material(m.materialId,s)?.unit||'')}</td><td class="hide-mobile"><span class="muted small">${esc(m.reason)}</span></td></tr>`).join('')}</tbody></table></div></section>`}
+
+function renderRecipes(s){const list=s.recipes.filter(r=>(ui.filter==='Todos'||r.category===ui.filter)&&[r.name,r.variant,r.category].join(' ').toLowerCase().includes(ui.query.toLowerCase()));return `${pageHead('Una receta para cada artículo.','Definí materiales y tiempos. Reutilizalos en cada presupuesto.',btn('Nuevo artículo / receta','recipe-new','primary','','plus'),'ARTÍCULOS Y RECETAS')}<div class="toolbar">${searchBox('Buscar artículo, talle o medida')}<div class="pills">${['Todos','Remeras','Banderas','Otro'].map(f=>`<button class="pill ${ui.filter===f?'active':''}" data-filter="${f}">${f==='Otro'?'Otros':f}</button>`).join('')}</div></div><div class="grid three">${list.map(r=>{let cost=0;try{cost=T.calculateQuote({lines:[{recipeId:r.id,qty:1}],laborRate:0,markupPct:0,extraCost:0}).materialCost}catch{}return `<article class="card recipe-card"><div class="recipe-visual ${r.category==='Banderas'?'flag':r.category==='Otro'?'other':''}">${badge(r.category==='Otro'?'Otros artículos':r.category,'outline')}${productSvg(r.category)}</div><div class="card-body"><h3>${esc(r.name)}</h3><p class="variant">${esc(r.variant||'Receta estándar')}</p><div class="recipe-tags"><span>${r.materials.length} insumos</span><span>${num(r.unitMinutes)} min / unidad</span><span>${num(r.setupMinutes)} min de preparación</span></div><p class="small muted" style="margin-bottom:17px">${esc(r.description||'Cantidades y tiempos estimados, editables para cada artículo.')}</p><div class="recipe-cost"><div><small>Materiales por unidad</small><strong class="money">${money(cost)}</strong></div><span class="badge green">Editable</span></div><div class="recipe-footer">${btn('Ver receta','recipe-edit','',''+r.id,'recipes')}<button class="icon-btn" data-action="recipe-copy" data-id="${r.id}" aria-label="Duplicar receta de ${esc(r.name)} ${esc(r.variant)}">${icon('copy','sm')}</button></div></div></article>`}).join('')||`<div class="card" style="grid-column:1/-1">${empty('Creá una nueva receta','Podés agregar cualquier artículo compatible con las reglas de materiales y tiempos.',btn('Nueva receta','recipe-new','primary','','plus'))}</div>`}</div><div class="section-gap">${note('El consumo se define por unidad e incluye la merma configurada. Podés agregar artículos y variantes con estas mismas reglas. El cálculo no realiza moldería ni optimiza cortes.')}</div>`}
+
+function renderAccounts(s){const list=s.clients.filter(c=>[c.name,c.contact,c.email,c.phone].join(' ').toLowerCase().includes(ui.query.toLowerCase()));const collected=s.payments.reduce((a,p)=>a+p.amount,0),pending=s.clients.reduce((a,c)=>a+T.getClientBalance(c.id),0);return `${pageHead('Clientes y cuentas claras.','Señas, pagos y saldos, reunidos en un mismo lugar.',btn('Nuevo cliente','client-new','primary','','plus'),'CUENTAS CORRIENTES')}<div class="grid three">${stat('Total pendiente',money(pending,0),'Saldo operativo de pedidos confirmados','wallet')}${stat('Pagos registrados',money(collected,0),'Importes de ejemplo, sin cobros reales','receipt')}${stat('Clientes del taller',s.clients.length,`${s.clients.filter(c=>T.getClientBalance(c.id)>0).length} con saldo pendiente`,'users')}</div><div class="toolbar section-gap">${searchBox('Buscar cliente o contacto')}<span class="small muted">Los presupuestos abiertos no generan saldo.</span></div><section class="card">${list.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th class="hide-mobile">Contacto</th><th class="center">Pedidos</th><th class="right">Saldo pendiente</th><th></th></tr></thead><tbody>${list.map((c,i)=>`<tr><td><div class="cell-flex"><span class="avatar ${i%2?'teal':''}">${esc(c.initials||initials(c.name))}</span><div><button class="table-link" data-action="client-detail" data-id="${c.id}">${esc(c.name)}</button><div class="sub">${esc(c.contact||'Cliente del taller')}</div></div></td><td class="hide-mobile"><span class="small">${esc(c.email||'Sin email')}</span><div class="sub">${esc(c.phone||'Sin teléfono')}</div></td><td class="center">${s.orders.filter(o=>o.clientId===c.id&&o.status!=='Cancelado').length}</td><td class="right money strong">${money(T.getClientBalance(c.id))}<div class="sub">${T.getClientBalance(c.id)>0?'Pendiente de cobro':'Al día'}</div></td><td class="right"><button class="btn sm" data-action="client-detail" data-id="${c.id}">Ver cuenta</button></td></tr>`).join('')}</tbody></table></div>`:empty('No encontramos ese cliente','Podés crear uno nuevo o probar otra búsqueda.')}</section><div class="section-gap">${note('Los pagos se registran manualmente y se aplican a un pedido. Esta demo no realiza transferencias, cobra dinero ni emite facturas.')}</div>`}
+
+function renderSettings(s){return `${pageHead('A tu manera.','Configurá el ejemplo y revisá el alcance de la propuesta.',btn('Ver recorrido','guide','','','help'),'CONFIGURACIÓN Y ALCANCE')}<div class="grid two"><section class="card"><div class="card-head"><h2>Parámetros de cálculo</h2>${icon('settings')}</div><div class="card-body"><div class="form-grid">${field('Mano de obra / hora (ARS)','setting-labor',s.settings.laborRate,'number','min="0" step="0.01" required')}${field('Recargo predeterminado (%)','setting-markup',s.settings.markupPct,'number','min="0" max="1000" step="0.1" required')}</div><p class="small muted" style="margin:15px 0">Se aplican a los próximos presupuestos. Los que ya guardaste mantienen sus valores.</p>${btn('Guardar parámetros','settings-save','primary','','check')}<div class="separator"></div><div class="toggle-row"><div><strong>Reservas de materiales</strong><p>Adicional opcional. Comprometé materiales para los pedidos abiertos.</p></div><button class="switch" role="switch" aria-label="Reservas opcionales" aria-checked="${s.settings.reservationsEnabled}" data-action="toggle-reservations"></button></div>${note(s.settings.reservationsEnabled?'Activadas. Podés ver stock físico, reservado y disponible.':'Desactivadas. El stock cambia al registrar entradas y consumos.',s.settings.reservationsEnabled?'success':'neutral')}</div></section><section class="card"><div class="card-head"><h2>Tu copia de la demo</h2>${icon('download')}</div><div class="card-body"><p class="small muted">Probá con libertad. Los nombres, materiales, costos y precios precargados son ficticios. El nombre Trama es ilustrativo.</p><div class="note ${T.getStorageStatus?.().persistent===false?'warning':'neutral'}" style="margin:17px 0">${icon('lock')}<div><strong>${storageMessage()}.</strong><br>Cada navegador y dispositivo conserva su propia copia. No hay sincronización ni usuarios compartidos.</div></div><div class="actions">${btn('Guardar copia de datos','export-data','','','download')}${btn('Cargar copia','import-data','','','upload')}</div><p class="tiny muted" style="margin-top:12px">La copia de datos se descarga como JSON. Podés cargarla en otra copia de esta misma demo.</p><div class="separator"></div><div class="actions">${btn('Restablecer demo','reset-demo','danger','','reset')}</div><p class="tiny muted" style="margin-top:10px">Pide confirmación antes de volver a los datos iniciales.</p></div></section></div><section class="section-gap" id="scope-section"><div class="toolbar"><div><div class="eyebrow">ALCANCE PRELIMINAR</div><h2>Qué estás viendo en esta propuesta</h2></div>${btn('Imprimir alcance','print-scope','','','print')}</div><div class="scope-grid"><div class="scope-card">${badge('Propuesta base','green')}<h3>El recorrido completo</h3><ul><li>Un dueño, desde computadora o celular.</li><li>Clientes e historial de trabajos.</li><li>Materiales, stock y movimientos.</li><li>Recetas de remeras, banderas y nuevos artículos compatibles.</li><li>Presupuestos con costos y tiempos estimados.</li><li>Pedidos y consumos reales.</li><li>Señas, pagos y saldos por cliente.</li><li>Presupuesto imprimible / PDF desde el navegador.</li></ul></div><div class="scope-card optional">${badge('Adicional opcional','blue')}<h3>Reserva de materiales</h3><ul><li>Comprometer insumos para pedidos confirmados.</li><li>Separar stock físico, reservado y disponible.</li><li>Ver faltantes antes de producir.</li><li>Liberar reservas al cancelar o desactivar el adicional.</li><li>Descontar el consumo real sin duplicar la reserva.</li></ul><div style="margin-top:20px">${btn(s.settings.reservationsEnabled?'Desactivar prueba':'Probar reservas','toggle-reservations','soft','','lock')}</div></div><div class="scope-card">${badge('A validar juntos','amber')}<h3>La forma de trabajar</h3><ul><li>Unidades de compra y consumo.</li><li>Rendimientos de tela por talle y medida.</li><li>Reglas de precio y descuentos por cantidad.</li><li>Medidas estándar o libres para banderas.</li><li>Forma de registrar señas y pagos.</li><li>Información inicial a cargar.</li></ul></div></div><details class="accordion"><summary>Límites del cálculo y del inventario</summary><div class="accordion-body"><p>Las recetas usan cantidades por unidad y porcentajes de merma ingresados por el dueño. La preparación se calcula una vez por variante y los tiempos unitarios se multiplican por la cantidad. El precio sugerido aplica un recargo sobre el costo; también admite un precio manual.</p><p>El inventario se controla por material, ancho y unidad. No identifica cada rollo ni calcula retazos, moldería, acomodo de piezas, conversiones automáticas entre kilos y metros o cortes óptimos. La disponibilidad total no garantiza que exista una pieza continua de las dimensiones necesarias.</p><p>Las banderas del ejemplo usan recetas por medida. Se pueden crear otras medidas con sus consumos definidos. Un cálculo para cualquier ancho y alto se validará antes de desarrollar.</p></div></details><details class="accordion"><summary>Qué queda fuera de esta demostración</summary><div class="accordion-body"><p>No incluye facturación fiscal, bancos, cobros reales, cuentas de proveedores, tienda online, mensajes automáticos ni planificación automática de máquinas o entregas. Las operaciones no se envían a servicios externos.</p><p>El consumo se confirma una vez por pedido. Las devoluciones, entregas parciales, reintegros y saldos a favor requieren definir reglas adicionales. En esta demo se pueden cancelar pedidos sin pagos registrados; los materiales ya consumidos no vuelven automáticamente al stock.</p><p>Es una demostración funcional en HTML. El sistema definitivo requiere acordar la puesta en marcha, acceso, almacenamiento, respaldos, carga inicial y soporte. Los importes mostrados son del taller ficticio, no una cotización del desarrollo.</p></div></details><details class="accordion"><summary>Preguntas para avanzar con la propuesta</summary><div class="accordion-body"><ol class="question-list"><li><strong>Presupuestos:</strong> ¿cómo se calculan hoy? ¿Podemos revisar dos o tres ejemplos reales?</li><li><strong>Materiales:</strong> ¿qué insumos usa y en qué unidades los compra y consume?</li><li><strong>Recetas:</strong> ¿están medidos los consumos por talle y los tiempos de trabajo?</li><li><strong>Banderas:</strong> ¿usa medidas habituales o necesita cotizar medidas libres?</li><li><strong>Inventario:</strong> ¿controla material total, rollos, retazos o prendas terminadas?</li><li><strong>Reservas:</strong> ¿cuántos pedidos suele tener al mismo tiempo?</li><li><strong>Cobros:</strong> ¿trabaja con seña, saldo contra entrega o pagos a plazo?</li><li><strong>Datos iniciales:</strong> ¿hay planillas de productos, clientes y saldos para importar?</li></ol></div></details></section>`}
+
+let confirmAction=null,focusBeforeModal=null;
+function toast(message,error=false){const el=document.createElement('div');el.className='toast'+(error?' error':'');el.innerHTML=icon(error?'alert':'check')+`<span>${esc(message)}</span>`;$('toasts').appendChild(el);setTimeout(()=>el.remove(),6000)}
+function openModal(title,subtitle,body,footer='',size=''){const d=$('dialog');if(!d.open)focusBeforeModal=document.activeElement;d.className=size;d.innerHTML=`<div class="dialog-inner"><div class="dialog-head"><div><h2 id="dialog-title">${title}</h2>${subtitle?`<p>${subtitle}</p>`:''}</div><button class="icon-btn" data-action="modal-close" aria-label="Cerrar ventana">${icon('close')}</button></div><div class="dialog-body"><div id="modal-error" class="form-error hidden" role="alert"></div>${body}</div>${footer?`<div class="dialog-footer">${footer}</div>`:''}</div>`;if(!d.open)d.showModal();d.querySelector('.dialog-body').scrollTop=0;setTimeout(()=>{const first=d.querySelector('input:not([disabled]),select:not([disabled]),textarea,button[data-primary]');if(first)first.focus({preventScroll:true})},20)}
+function closeModal(){if($('dialog').open)$('dialog').close();ui.modalContext=null;confirmAction=null;setTimeout(()=>{if(focusBeforeModal?.isConnected)focusBeforeModal.focus({preventScroll:true})},0)}
+function modalError(error){const message=error instanceof Error?error.message:String(error);if($('dialog').open&&$('modal-error')){$('modal-error').textContent=message;$('modal-error').classList.remove('hidden');$('modal-error').scrollIntoView({block:'nearest',behavior:'smooth'})}else toast(message,true)}
+function validate(container){for(const el of container.querySelectorAll('input,select,textarea')){if(!el.disabled&&!el.reportValidity())return false}return true}
+function confirmation(title,text,confirmText,fn,danger=false){openModal(title,'',`<p class="small muted" style="line-height:1.7">${text}</p>`,btn('Conservar / volver','modal-close')+btn(confirmText,'confirm-action',danger?'danger':'primary'),'small-dialog');confirmAction=fn}
+function showGuide(){openModal('Conocé el recorrido','Cinco pasos para entender cómo se conecta todo.',`<p class="small muted">Podés usar los ejemplos que ya están cargados o crear tu propio trabajo. Los valores son ficticios.</p><div class="guide-step"><span class="number">1</span><div><h3>Revisá materiales y recetas</h3><p>Entrá a Materiales y stock para ver telas, anchos y unidades. En Artículos y recetas vas a encontrar los consumos y tiempos por talle o medida.</p>${btn('Explorar recetas','guide-recipes','soft','','recipes')}</div></div><div class="guide-step"><span class="number">2</span><div><h3>Armá un presupuesto</h3><p>Elegí un cliente, agregá artículos y cambiá la cantidad. Mirá cómo se calculan materiales, tiempos y precio. Guardalo para conservar esos valores.</p>${btn('Crear presupuesto','new-quote','primary','','quote')}</div></div><div class="guide-step"><span class="number">3</span><div><h3>Confirmalo como pedido</h3><p>Abrí un presupuesto y elegí “Convertir en pedido”. No se descuenta stock en ese paso. Si activaste el adicional, se intentan reservar los materiales.</p></div></div><div class="guide-step"><span class="number">4</span><div><h3>Registrá el consumo real</h3><p>En un pedido, elegí “Registrar consumo”. Ajustá las cantidades si fueron distintas y confirmá. Podés probarlo directamente con el pedido de Café Sur.</p>${btn('Ver pedido de ejemplo','order-detail','soft','order-cafe','orders')}</div></div><div class="guide-step"><span class="number">5</span><div><h3>Cargá una seña o un pago</h3><p>Desde el pedido o la cuenta del cliente, registrá un pago parcial. El saldo se actualiza automáticamente. No se mueve dinero real.</p></div></div><div style="margin-top:18px">${note('En Configuración podés activar las reservas, guardar una copia de datos o restablecer los ejemplos. Al compartir el HTML, cada persona empieza con su propia copia.')}</div>`,btn('Entendido','modal-close','primary'),'wide')}
+
+function quoteDocument(q,s){const c=client(q.clientId,s);return `<div class="doc-header"><div><div class="doc-brand">trama<span style="color:var(--primary)">.</span></div><p>Taller de confección · demostración</p><p>Remeras y banderas a pedido</p></div><div class="doc-info"><strong>${esc(q.number)}</strong><p>Presupuesto · ${date(q.date)}</p><p>Vigencia: ${date(q.validUntil)}</p></div></div><dl class="detail-kv"><div><dt>Cliente</dt><dd>${esc(c.name)}</dd>${c.contact?`<p class="small muted">${esc(c.contact)}</p>`:''}</div><div><dt>Entrega prevista</dt><dd>${date(q.deliveryDate)}</dd></div></dl><div class="table-wrap"><table class="table"><thead><tr><th>Descripción</th><th class="right">Cantidad</th><th class="right">Importe</th></tr></thead><tbody>${linesOf(q).map(l=>`<tr><td><strong>${esc(l.name)}</strong><div class="sub">${esc(l.variant||'Configuración estándar')}</div></td><td class="right mono">${num(l.qty)}</td><td class="right money">${money(l.saleTotal??l.lineTotal)}</td></tr>`).join('')}</tbody></table></div><div class="doc-total"><p class="muted small">Total de la propuesta · ARS</p><strong class="money">${money(q.calculation.saleTotal)}</strong></div>${q.note?`<div class="doc-note"><strong>Condiciones y observaciones</strong><br>${esc(q.note)}</div>`:''}<p class="tiny muted" style="margin-top:17px">Documento de demostración con valores ficticios. No es un comprobante fiscal.</p>`}
+function showQuote(id){const s=T.getState(),q=s.quotes.find(q=>q.id===id);if(!q)throw new Error('No se encontró el presupuesto.');const c=q.calculation;const order=s.orders.find(o=>o.quoteId===q.id);openModal(`${esc(q.number)} ${statusBadge(q.status)}`,'Vista comercial para compartir. Los costos internos están separados.',`${quoteDocument(q,s)}<details class="accordion" style="margin-top:22px"><summary>Ver cálculo interno guardado</summary><div class="accordion-body"><div class="grid two"><div><div class="summary-row"><span>Materiales</span><strong>${money(c.materialCost)}</strong></div><div class="summary-row"><span>Mano de obra · ${duration(c.laborMinutes)}</span><strong>${money(c.laborCost)}</strong></div><div class="summary-row"><span>Otros cargos</span><strong>${money(c.extraCost)}</strong></div><div class="summary-row total"><span>Costo estimado</span><strong>${money(c.costTotal)}</strong></div><div class="summary-row green"><span>Resultado estimado</span><strong>${money(c.profit)}</strong></div></div><div>${c.materials.map(m=>`<div class="mini-material"><span>${esc(m.name)}</span><span class="quantity">${num(m.quantity)} ${esc(m.unit)}</span></div>`).join('')}</div></div><p class="tiny" style="margin-top:14px">Estos valores son los que se guardaron con el presupuesto. Los cambios posteriores en materiales o recetas no los modifican.</p></div></details>`,`${btn('Imprimir / PDF','print-quote','',''+id,'print')}<span class="left"></span>${q.status==='Borrador'?btn('Marcar enviado','quote-mark-sent','',''+id,'mail'):''}${order?btn('Ver pedido','order-detail','primary',order.id,'orders'):btn('Convertir en pedido','quote-accept','primary',id,'check')}`,'wide');ui.modalContext={type:'quote',id}}
+function showOrder(id){const s=T.getState(),o=s.orders.find(x=>x.id===id);if(!o)throw new Error('No se encontró el pedido.');const c=client(o.clientId,s),bal=T.getBalance(id),payments=s.payments.filter(p=>p.orderId===id),paid=payments.reduce((a,p)=>a+p.amount,0),states=['Confirmado','En producción','Listo','Entregado'];const materials=o.consumed?o.actualMaterials:o.calculation.materials;let primary='';if(o.status==='Confirmado')primary=btn('Iniciar producción','order-next','primary',id,'scissors');if(!o.consumed&&o.status!=='Cancelado')primary+=btn('Registrar consumo','order-consume',o.status==='En producción'?'primary':'',id,'stock');if(o.status==='En producción'&&o.consumed)primary=btn('Marcar listo','order-next','primary',id,'check');if(o.status==='Listo')primary=btn('Marcar entregado','order-next','primary',id,'check');openModal(`${esc(o.number)} ${statusBadge(o.status)}`,`${esc(c.name)} · ${esc(itemsText(o))}`,`${o.status!=='Cancelado'?`<ol class="order-steps">${states.map((st,i)=>`<li class="${i<states.indexOf(o.status)?'done':i===states.indexOf(o.status)?'current':''}">${st}</li>`).join('')}</ol>`:note('Este pedido fue cancelado. Su historial se conserva.','warning')}<div class="detail-grid"><div><dl class="detail-kv"><div><dt>Cliente</dt><dd>${esc(c.name)}</dd></div><div><dt>Entrega prevista</dt><dd>${date(o.deliveryDate)}</dd></div><div><dt>Origen</dt><dd>${esc(s.quotes.find(q=>q.id===o.quoteId)?.number||'Presupuesto')}</dd></div><div><dt>Vencimiento del saldo</dt><dd>${o.dueDate?date(o.dueDate):'Sin vencimiento definido'}</dd></div></dl><div class="actions" style="margin-bottom:20px">${btn('Editar fechas y notas','order-edit','sm',id,'edit')}</div><h3 style="font-size:15px;margin-bottom:10px">${o.consumed?'Materiales utilizados':'Materiales previstos'}</h3>${materials.map(m=>{const expected=o.calculation.materials.find(l=>l.materialId===m.materialId);return `<div class="mini-material"><div>${esc(m.name)}${o.consumed&&expected&&Math.abs(expected.quantity-m.quantity)>.0001?`<small>Previsto: ${num(expected.quantity)} ${esc(m.unit)}</small>`:''}</div><span class="quantity">${num(m.quantity)} ${esc(m.unit)}</span></div>`}).join('')}<div style="margin-top:16px">${o.consumed?note('Consumo confirmado. Las salidas ya están registradas en el stock.','success','check'):s.settings.reservationsEnabled?note(o.reservedMaterials?.length?'Materiales reservados para este pedido. El stock físico todavía no se descontó.':'Este pedido no tiene una reserva completa. Revisá el stock antes de producir.',o.reservedMaterials?.length?'success':'warning',o.reservedMaterials?.length?'lock':'alert'):note('Los materiales se descontarán cuando confirmes el consumo real.')}</div>${s.settings.reservationsEnabled&&!o.consumed&&o.status!=='Cancelado'?`<div class="actions" style="margin-top:12px">${o.reservedMaterials?.length?btn('Liberar reserva','release-order','sm',id,'lock'):btn('Reservar materiales','reserve-order','sm',id,'lock')}</div>`:''}${o.note?`<div class="doc-note">${esc(o.note)}</div>`:''}</div><aside><div class="detail-box"><h3>Cuenta del pedido</h3><div class="summary-row"><span>Total acordado</span><strong class="money">${money(o.calculation.saleTotal)}</strong></div><div class="summary-row"><span>Pagos registrados</span><strong class="money">${money(paid)}</strong></div><div class="separator"></div><span class="muted small">Saldo pendiente</span><div class="receipt-total money">${money(bal)}</div>${o.dueDate&&o.dueDate<today&&bal>0?badge('Saldo vencido','red'):bal===0&&o.status!=='Cancelado'?badge('Pedido saldado','green'):badge(o.status==='Cancelado'?'Cancelado':'Pendiente','amber')}${bal>0&&o.status!=='Cancelado'?`<div style="margin-top:16px">${btn('Registrar pago','payment','primary full',id,'wallet')}</div>`:''}</div><div class="detail-box"><h3>Historial de pagos</h3>${payments.length?payments.map(p=>`<div class="payment-line"><div><strong>${esc(p.method)}</strong><div class="muted tiny">${shortDate(p.date)}${p.note?' · '+esc(p.note):''}</div></div><span class="money">${money(p.amount)}</span></div>`).join(''):'<p class="small muted">Todavía no se registraron pagos.</p>'}</div></aside></div>`,`${o.status!=='Cancelado'&&o.status!=='Entregado'?btn('Cancelar pedido','order-cancel','danger sm',id):''}<span class="left"></span>${btn('Cerrar','modal-close')}${primary}`,'wide');ui.modalContext={type:'order',id}}
+function showConsumption(id){const s=T.getState(),o=s.orders.find(x=>x.id===id);if(o.consumed){showOrder(id);return}openModal('Registrar consumo real',`${esc(o.number)} · ${esc(client(o.clientId,s).name)}`,`${note('Se descontarán estas cantidades del stock. La merma prevista ya está incluida. Revisá cada material y ajustalo a lo realmente utilizado.','warning','scissors')}<div class="consumption-head"><span>Material y cantidad prevista</span><span>Disponible</span><span>Consumo real</span></div>${o.calculation.materials.map(m=>{const stock=T.getStock(m.materialId,o.id);return `<div class="consume-row"><div><label for="consume-${esc(m.materialId)}"><strong>${esc(m.name)}</strong></label><small>Previsto: ${num(m.quantity)} ${esc(m.unit)}</small></div><div class="stock-info" style="${stock.available<m.quantity?'color:var(--red)':''}">${num(stock.available)} ${esc(m.unit)}</div><div class="field"><input id="consume-${esc(m.materialId)}" data-consume="${esc(m.materialId)}" type="number" min="0" step="0.0001" value="${m.quantity}" required aria-label="Consumo de ${esc(m.name)}, en ${esc(m.unit)}"></div></div>`}).join('')}<p class="tiny muted" style="margin-top:15px">El disponible respeta las reservas de otros pedidos. Si no usaste un material, indicá cero. El consumo se confirma una sola vez por pedido.</p>`,btn('Volver al pedido','order-detail','',id)+btn('Confirmar consumo','consume-save','primary',id,'check'));ui.modalContext={type:'consume',id}}
+function showPayment(id){const s=T.getState(),o=s.orders.find(x=>x.id===id);const bal=T.getBalance(id);openModal('Registrar pago',`${esc(o.number)} · ${esc(client(o.clientId,s).name)}`,`<div class="detail-box" style="margin-bottom:20px"><span class="muted small">Saldo pendiente del pedido</span><div class="receipt-total money">${money(bal)}</div></div><div class="form-grid">${field('Importe del pago (ARS)','payment-amount',bal,'number',`min="0.01" max="${bal}" step="0.01" required`)}${field('Fecha del pago','payment-date',today,'date',`min="${o.date}" required`)}<div class="field span-2"><label for="payment-method">Medio de pago</label><select id="payment-method"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option><option>Otro</option></select></div><div class="field span-2"><label for="payment-note">Referencia u observación</label><input id="payment-note" maxlength="300" placeholder="Por ejemplo: seña del pedido"></div></div><div style="margin-top:18px">${note('Registrá una seña, un pago parcial o el saldo completo. Esta acción solo actualiza el ejemplo; no cobra dinero real.')}</div>`,btn('Volver','order-detail','',id)+btn('Guardar pago','payment-save','primary',id,'check'),'small-dialog');ui.modalContext={type:'payment',id}}
+function showOrderEdit(id){const o=T.getState().orders.find(x=>x.id===id);openModal('Fechas y observaciones',esc(o.number),`<div class="form-grid">${field('Entrega prevista','order-delivery',o.deliveryDate,'date',`min="${o.date}" required`)}${field('Vencimiento del saldo','order-due',o.dueDate||'','date',`min="${o.date}"`,'Opcional. Es independiente de la entrega.')}<div class="field span-2"><label for="order-note">Observaciones del trabajo</label><textarea id="order-note" maxlength="1500">${esc(o.note||'')}</textarea></div></div><p class="small muted" style="margin-top:17px">El importe y los materiales del presupuesto aceptado se conservan.</p>`,btn('Volver','order-detail','',id)+btn('Guardar cambios','order-details-save','primary',id,'check'));ui.modalContext={type:'order-edit',id}}
+
+function showMaterial(id){const s=T.getState(),m=id?s.materials.find(x=>x.id===id):{name:'',category:'Telas',color:'',width:'',unit:'m',cost:0,stock:0,min:0};openModal(id?'Editar material':'Nuevo material',id?'Los cambios de costo se aplican a futuros presupuestos.':'Agregá una tela o un insumo al inventario.',`<div class="form-grid"><div class="field span-2"><label for="material-name">Nombre del material</label><input id="material-name" value="${esc(m.name)}" maxlength="120" required placeholder="Por ejemplo: Jersey algodón azul"></div><div class="field"><label for="material-category">Categoría</label><select id="material-category">${['Telas','Insumos','Avíos','Embalaje','Otros'].map(c=>`<option${c===m.category?' selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label for="material-unit">Unidad de control</label><select id="material-unit" ${id?'disabled':''}>${['m','m²','kg','g','u','ml','l'].map(u=>`<option${u===m.unit?' selected':''}>${u}</option>`).join('')}</select><span class="hint">${id?'La unidad se conserva para mantener el historial.':'Una única unidad para entradas y consumos.'}</span></div>${field('Color / variante','material-color',m.color,'text','maxlength="70"')}${field('Ancho o presentación','material-width',m.width,'text','maxlength="70" placeholder="Ej. 1,60 m"')}${field('Costo por unidad (ARS)','material-cost',m.cost,'number','min="0" step="0.01" required')}${field('Stock mínimo','material-min',m.min,'number','min="0" step="0.0001" required')}${field(id?'Stock físico actual':'Stock inicial','material-stock',m.stock,'number',`min="0" step="0.0001" required ${id?'disabled':''}`,id?'Para cambiar existencias, registrá un movimiento.':'Se registra una entrada inicial con esta cantidad.')}</div>`,btn('Cancelar','modal-close')+btn('Guardar material','material-save','primary',id||'','check'));ui.modalContext={type:'material',id}}
+function showMovement(id){const s=T.getState();const chosen=id||s.materials[0]?.id;openModal('Registrar movimiento','Ingresos y ajustes con un motivo que queda en el historial.',`<div class="form-grid"><div class="field span-2"><label for="movement-material">Material</label><select id="movement-material" required>${options(s.materials,chosen)}</select></div><div class="field"><label for="movement-type">Tipo de movimiento</label><select id="movement-type"><option value="entrada">Ingreso de material</option><option value="ajuste">Ajuste de inventario</option></select></div>${field('Cantidad','movement-qty','','number','step="0.0001" min="0.0001" required placeholder="0"')}<div class="field span-2"><label for="movement-reason">Motivo</label><input id="movement-reason" required maxlength="300" placeholder="Por ejemplo: compra de tela a proveedor"></div></div><div id="movement-preview" style="margin-top:19px"></div><p class="tiny muted" style="margin-top:14px">Fecha de demostración: ${date(today)}. Un ingreso aumenta el stock; un ajuste permite sumar o descontar una diferencia.</p>`,btn('Cancelar','modal-close')+btn('Registrar movimiento','movement-save','primary','','check'));ui.modalContext={type:'movement'};updateMovementHint()}
+function updateMovementHint(){if(!$('movement-material'))return;const m=material($('movement-material').value),st=T.getStock(m.id),isAdjust=$('movement-type').value==='ajuste';$('movement-qty').min=isAdjust?'-100000000':'0.0001';$('movement-preview').innerHTML=note(`Stock actual: <strong>${num(st.physical)} ${esc(m.unit)}</strong>. ${isAdjust?'Ingresá una cantidad positiva para sumar o negativa para descontar.':'La cantidad ingresada se sumará al stock.'}<br>Resultado previsto: <strong>${num(st.physical+n($('movement-qty').value))} ${esc(m.unit)}</strong>.`)}
+
+function showRecipe(id,duplicate=false){const s=T.getState();const source=id?s.recipes.find(r=>r.id===id):null;ui.recipe=source?JSON.parse(JSON.stringify(source)):{name:'',category:'Otro',variant:'',description:'',materials:[{materialId:s.materials[0]?.id||'',qty:1,wastePct:0}],setupMinutes:0,unitMinutes:0};if(duplicate){delete ui.recipe.id;ui.recipe.name+=' (copia)'}recipeModal()}
+function recipeModal(){const r=ui.recipe,s=T.getState();openModal(r.id?'Editar receta':'Nuevo artículo / receta','Definí una variante y lo que necesita para producir una unidad.',`<div class="form-grid">${field('Nombre del artículo','recipe-name',r.name,'text','required maxlength="120" placeholder="Ej. Bolsa de tela"')}${field('Variante / talle / medida','recipe-variant',r.variant,'text','maxlength="100" placeholder="Ej. 35 × 40 cm"')}<div class="field"><label for="recipe-category">Familia de artículos</label><select id="recipe-category">${['Remeras','Banderas','Otro'].map(v=>`<option value="${v}"${v===r.category?' selected':''}>${v==='Otro'?'Otros artículos':v}</option>`).join('')}</select></div><div class="field"><label for="recipe-description">Descripción breve</label><input id="recipe-description" value="${esc(r.description)}" maxlength="400"></div></div><div class="separator"></div><h3>Materiales por unidad</h3><p class="small muted" style="margin-top:5px">Si tu consumo ya incluye desperdicio, dejá la merma en 0%.</p><div id="recipe-rows">${recipeRows(s)}</div>${btn('Agregar material','recipe-add-row','soft sm','','plus')}<div id="recipe-cost-preview" class="formula"></div><div class="separator"></div><div class="form-grid">${field('Preparación por variante (min)','recipe-setup',r.setupMinutes,'number','min="0" max="100000" step="0.1" required')}${field('Producción por unidad (min)','recipe-time',r.unitMinutes,'number','min="0" max="100000" step="0.1" required')}</div><div style="margin-top:17px">${note('Editar la receta cambia los próximos cálculos. Los presupuestos guardados y pedidos existentes conservan su versión.')}</div>`,btn('Cancelar','modal-close')+btn('Guardar receta','recipe-save','primary','','check'),'wide');ui.modalContext={type:'recipe'};recipeCostPreview()}
+function recipeRows(s){return ui.recipe.materials.map((m,i)=>`<div class="recipe-row"><div class="field"><label for="recipe-mat-${i}">Material y unidad</label><select id="recipe-mat-${i}" data-rline="${i}" data-key="materialId">${options(s.materials.map(m=>({id:m.id,label:m.name+' · '+m.unit})),m.materialId)}</select></div><div class="field"><label for="recipe-qty-${i}">Cantidad</label><input id="recipe-qty-${i}" data-rline="${i}" data-key="qty" type="number" min="0.0001" step="0.0001" value="${m.qty}" required></div><div class="field"><label for="recipe-waste-${i}">Merma %</label><input id="recipe-waste-${i}" data-rline="${i}" data-key="wastePct" type="number" min="0" max="100" step="0.1" value="${m.wastePct}" required></div><button class="icon-btn danger" data-action="recipe-remove-row" data-id="${i}" aria-label="Quitar material ${i+1}" ${ui.recipe.materials.length===1?'disabled':''}>${icon('trash','sm')}</button></div>`).join('')}
+function syncRecipe(){if(!ui.recipe||!$('recipe-name'))return;const r=ui.recipe;r.name=$('recipe-name').value;r.variant=$('recipe-variant').value;r.category=$('recipe-category').value;r.description=$('recipe-description').value;r.setupMinutes=n($('recipe-setup').value);r.unitMinutes=n($('recipe-time').value);document.querySelectorAll('[data-rline]').forEach(el=>{r.materials[+el.dataset.rline][el.dataset.key]=el.dataset.key==='materialId'?el.value:n(el.value)})}
+function recipeCostPreview(){if(!$('recipe-cost-preview'))return;syncRecipe();const cost=ui.recipe.materials.reduce((a,l)=>a+(material(l.materialId)?.cost||0)*l.qty*(1+l.wastePct/100),0);$('recipe-cost-preview').innerHTML=`Materiales estimados por unidad: <strong>${money(cost)}</strong> · Mano de obra calculada al presupuestar.`}
+
+function showClientForm(id){if(ui.draft&&ui.page==='quotes')syncQuote();const c=id?client(id):{name:'',contact:'',email:'',phone:''};openModal(id?'Editar cliente':'Nuevo cliente','Datos de contacto para presupuestos, pedidos y cobros.',`<div class="form-grid"><div class="field span-2"><label for="client-name">Nombre / razón comercial</label><input id="client-name" required maxlength="120" value="${esc(c.name)}" placeholder="Ej. Cooperativa del Sur"></div>${field('Persona de contacto','client-contact',c.contact,'text','maxlength="100"')}${field('Teléfono','client-phone',c.phone,'tel','maxlength="60"')}<div class="field span-2"><label for="client-email">Email</label><input id="client-email" type="email" maxlength="150" value="${esc(c.email)}" placeholder="contacto@ejemplo.com"></div></div>`,btn('Cancelar','modal-close')+btn('Guardar cliente','client-save','primary',id||'','check'));ui.modalContext={type:'client-edit',id}}
+function showClient(id){const s=T.getState(),c=client(id,s),orders=s.orders.filter(o=>o.clientId===id),pay=s.payments.filter(p=>orders.some(o=>o.id===p.orderId));const due=orders.filter(o=>o.dueDate&&o.dueDate<today&&T.getBalance(o.id)>0).reduce((a,o)=>a+T.getBalance(o.id),0);openModal(esc(c.name),[c.contact,c.email,c.phone].filter(Boolean).map(esc).join(' · '),`<div class="grid two"><div class="detail-box"><span class="small muted">Saldo pendiente del cliente</span><div class="receipt-total money">${money(T.getClientBalance(id))}</div>${due>0?badge('Vencido: '+money(due),'red'):badge('Sin saldos vencidos','green')}</div><div class="detail-box" style="margin-top:0"><span class="small muted">Pagos registrados</span><div class="receipt-total money">${money(pay.reduce((a,p)=>a+p.amount,0))}</div><span class="small muted">${orders.filter(o=>o.status!=='Cancelado').length} pedidos en el historial</span></div></div><h3 style="margin:23px 0 12px">Pedidos y saldos</h3>${orders.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Pedido</th><th>Estado</th><th>Vencimiento</th><th class="right">Saldo</th><th></th></tr></thead><tbody>${orders.map(o=>`<tr><td><button class="table-link" data-action="order-detail" data-id="${o.id}">${esc(o.number)}</button><div class="sub">${shortDate(o.date)}</div></td><td>${statusBadge(o.status)}</td><td>${o.dueDate?shortDate(o.dueDate):'Sin definir'}</td><td class="right money">${money(T.getBalance(o.id))}</td><td>${T.getBalance(o.id)>0?btn('Registrar pago','payment','sm',o.id):badge(o.status==='Cancelado'?'Cancelado':'Saldado',o.status==='Cancelado'?'':'green')}</td></tr>`).join('')}</tbody></table></div>`:empty('Todavía no tiene pedidos','Confirmá un presupuesto de este cliente para iniciar su cuenta.')}<h3 style="margin:23px 0 12px">Últimos pagos</h3>${pay.length?pay.map(p=>`<div class="payment-line"><div><strong>${shortDate(p.date)} · ${esc(p.method)}</strong><div class="muted tiny">${esc(orders.find(o=>o.id===p.orderId)?.number)}${p.note?' · '+esc(p.note):''}</div></div><span class="money strong">${money(p.amount)}</span></div>`).join(''):'<p class="small muted">Todavía no se registraron pagos.</p>'}`,btn('Editar cliente','client-edit','',id,'edit')+'<span class="left"></span>'+btn('Cerrar','modal-close'),'wide');ui.modalContext={type:'client',id}}
+
+function printQuote(id){const s=T.getState(),q=s.quotes.find(x=>x.id===id);$('print-surface').innerHTML=quoteDocument(q,s)+'<div class="print-footer">Trama · Demo de gestión textil · Datos e importes ficticios. Este documento no representa una oferta comercial real.</div>';const previous=document.title;document.title=q.number+' — Presupuesto de demostración';window.addEventListener('afterprint',()=>{document.title=previous},{once:true});window.print()}
+function printScope(){const s=T.getState();$('print-surface').innerHTML=`<div class="print-scope"><div class="doc-header"><div class="doc-brand">trama.</div><span>Demo de gestión textil</span></div><h1>Alcance preliminar de la propuesta</h1><p>Aplicación para un emprendimiento que confecciona remeras y banderas desde tela. Uso por el dueño, con la posibilidad de incorporar nuevos artículos y recetas compatibles con las reglas de cálculo.</p><h2>Propuesta base</h2><ul><li>Clientes, contacto e historial.</li><li>Materiales y stock: entradas, consumos, ajustes y mínimos.</li><li>Recetas editables por artículo y variante: materiales, merma y tiempos.</li><li>Presupuestos con costos estimados y precio editable; impresión o PDF.</li><li>Pedidos con estados, entrega prevista y consumo real.</li><li>Señas, pagos, saldos y vencimientos por pedido y cliente.</li></ul><h2>Adicional opcional: reservas de materiales</h2><p>Permite comprometer materiales para pedidos confirmados, diferenciar stock físico, reservado y disponible, liberar reservas y registrar consumos sin duplicar descuentos.</p><h2>A validar antes de desarrollar</h2><p>Reglas actuales de presupuesto, unidades de compra y consumo, rendimientos de tela, tiempos por tarea, medidas de banderas, forma de cobrar, pedidos simultáneos y datos iniciales.</p><h2>Límites iniciales</h2><p>Recetas basadas en datos cargados y validados por el dueño. Sin moldería, optimización de cortes, retazos individuales, conversiones automáticas entre kilos y metros, bancos, facturación fiscal ni mensajes automáticos. Las banderas usan recetas por medida.</p><h2>Sobre esta demostración</h2><p>Datos, nombres, costos y precios ficticios. Los cambios se guardan en cada navegador sin sincronización. El sistema definitivo requiere acordar acceso, almacenamiento, respaldos, puesta en marcha y soporte. Esta demo no fija el precio del desarrollo ni constituye una cotización comercial.</p></div>`;window.print()}
+function download(filename,content,type='application/json'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+function toggleReservations(){const s=T.getState();const enabled=!s.settings.reservationsEnabled;const apply=()=>{T.setReservations(enabled);closeModal();render();toast(enabled?'Reservas activadas. Revisá disponibilidad y pedidos con faltantes.':'Reservas liberadas. El stock físico no cambió.')};confirmation(enabled?'Probar reservas de materiales':'Desactivar reservas',enabled?'Se intentarán reservar los materiales de los pedidos abiertos, priorizando los más antiguos. Los pedidos sin stock suficiente quedarán sin reserva completa. El stock físico no cambia.':'Se liberarán las reservas de todos los pedidos de esta copia. No se borran pedidos ni consumos y el stock físico no cambia. Podés volver a activarlas cuando quieras.',enabled?'Activar reservas':'Desactivar y liberar',apply)}
+
+function execute(action,id,el){
+ switch(action){
+ case 'menu':ui.mobile=!ui.mobile;render();break;
+ case 'menu-close':ui.mobile=false;render();break;
+ case 'modal-close':closeModal();break;
+ case 'confirm-action':{const fn=confirmAction;if(fn)fn();break}
+ case 'guide':showGuide();break;
+ case 'guide-recipes':closeModal();navigate('recipes');break;
+ case 'new-quote':closeModal();newQuote();break;
+ case 'quote-list':if(ui.draft)confirmation('Volver al listado','El presupuesto que estás armando todavía no se guardó. ¿Querés descartar este borrador y volver al listado?','Descartar borrador',()=>{ui.draft=null;closeModal();navigate('quotes')});else navigate('quotes');break;
+ case 'quote-add-line':{syncQuote();const available=T.getState().recipes.find(r=>!ui.draft.lines.some(l=>l.recipeId===r.id));if(!available)throw new Error('Ya agregaste todas las recetas. Podés cambiar las cantidades.');ui.draft.lines.push({recipeId:available.id,qty:1});render();break}
+ case 'quote-remove-line':syncQuote();if(ui.draft.lines.length>1)ui.draft.lines.splice(+id,1);render();break;
+ case 'quote-save':{if(!validate($('quote-form')))break;syncQuote();const q=T.createQuote(calculationInput());ui.draft=null;render();showQuote(q.id);toast('Presupuesto guardado. El stock no cambió.');break}
+ case 'quote-detail':showQuote(id);break;
+ case 'quote-mark-sent':T.setQuoteStatus(id,'Enviado');render();showQuote(id);toast('Marcado como enviado. No se envió ningún mensaje.');break;
+ case 'quote-accept':{const o=T.acceptQuote(id);closeModal();navigate('orders');showOrder(o.id);toast('Pedido confirmado. El stock físico no cambió.');break}
+ case 'print-quote':printQuote(id);break;
+ case 'print-scope':printScope();break;
+ case 'order-detail':showOrder(id);break;
+ case 'order-edit':showOrderEdit(id);break;
+ case 'order-details-save':{if(!validate($('dialog')))break;T.updateOrderDetails(id,{deliveryDate:$('order-delivery').value,dueDate:$('order-due').value,note:$('order-note').value});render();showOrder(id);toast('Fechas y observaciones actualizadas.');break}
+ case 'order-next':{const o=T.getState().orders.find(x=>x.id===id);const next=({'Confirmado':'En producción','En producción':'Listo','Listo':'Entregado'})[o.status];if(!next)throw new Error('Este pedido ya está cerrado.');T.setOrderStatus(id,next);render();showOrder(id);toast('Pedido actualizado: '+next+'.');break}
+ case 'order-consume':showConsumption(id);break;
+ case 'consume-save':{if(!validate($('dialog')))break;const rows=[...document.querySelectorAll('[data-consume]')].map(e=>({materialId:e.dataset.consume,quantity:n(e.value)}));T.consumeOrder(id,rows);render();showOrder(id);toast('Consumo confirmado y stock actualizado.');break}
+ case 'order-cancel':{const o=T.getState().orders.find(x=>x.id===id);confirmation('Cancelar '+esc(o.number),'Se conservará el historial y se liberará cualquier reserva. Los materiales ya consumidos no volverán automáticamente al stock. Los pedidos con pagos registrados requieren resolver la devolución por separado.','Cancelar pedido',()=>{T.cancelOrder(id);closeModal();render();showOrder(id);toast('Pedido cancelado.');},true);break}
+ case 'reserve-order':T.reserveOrder(id);render();showOrder(id);toast('Materiales reservados para este pedido.');break;
+ case 'release-order':T.releaseOrder(id);render();showOrder(id);toast('Reserva liberada. El stock físico no cambió.');break;
+ case 'toggle-reservations':toggleReservations();break;
+ case 'payment':showPayment(id);break;
+ case 'payment-save':{if(!validate($('dialog')))break;T.addPayment({orderId:id,amount:n($('payment-amount').value),date:$('payment-date').value,method:$('payment-method').value,note:$('payment-note').value});render();showOrder(id);toast('Pago registrado. El saldo se actualizó.');break}
+ case 'material-new':showMaterial();break;
+ case 'material-edit':showMaterial(id);break;
+ case 'material-save':{if(!validate($('dialog')))break;const data={name:$('material-name').value,category:$('material-category').value,unit:$('material-unit').value,color:$('material-color').value,width:$('material-width').value,cost:n($('material-cost').value),min:n($('material-min').value)};if(id)data.id=id;else data.stock=n($('material-stock').value);T.upsertMaterial(data);closeModal();render();toast('Material guardado. Los presupuestos anteriores se conservan.');break}
+ case 'movement':showMovement(id);break;
+ case 'movement-save':{if(!validate($('dialog')))break;T.addMovement({materialId:$('movement-material').value,type:$('movement-type').value,quantity:n($('movement-qty').value),reason:$('movement-reason').value});closeModal();render();toast('Movimiento registrado y stock actualizado.');break}
+ case 'recipe-new':showRecipe();break;
+ case 'recipe-edit':showRecipe(id);break;
+ case 'recipe-copy':showRecipe(id,true);break;
+ case 'recipe-add-row':{syncRecipe();const mat=T.getState().materials.find(m=>!ui.recipe.materials.some(x=>x.materialId===m.id));if(!mat)throw new Error('Ya están incluidos todos los materiales.');ui.recipe.materials.push({materialId:mat.id,qty:1,wastePct:0});$('recipe-rows').innerHTML=recipeRows(T.getState());recipeCostPreview();break}
+ case 'recipe-remove-row':syncRecipe();if(ui.recipe.materials.length>1)ui.recipe.materials.splice(+id,1);$('recipe-rows').innerHTML=recipeRows(T.getState());recipeCostPreview();break;
+ case 'recipe-save':{if(!validate($('dialog')))break;syncRecipe();T.upsertRecipe(ui.recipe);ui.recipe=null;closeModal();render();toast('Receta guardada. Ya podés usarla en nuevos presupuestos.');break}
+ case 'client-new':showClientForm();break;
+ case 'client-edit':showClientForm(id);break;
+ case 'client-save':{if(!validate($('dialog')))break;const c=T.upsertClient({...(id?{id}:{}),name:$('client-name').value,contact:$('client-contact').value,phone:$('client-phone').value,email:$('client-email').value});if(ui.draft&&ui.page==='quotes')ui.draft.clientId=c.id;closeModal();render();toast('Cliente guardado.');break}
+ case 'client-detail':showClient(id);break;
+ case 'settings-save':{if(!$('setting-labor').reportValidity()||!$('setting-markup').reportValidity())break;T.setSettings({laborRate:n($('setting-labor').value),markupPct:n($('setting-markup').value)});render();toast('Parámetros guardados para los próximos presupuestos.');break}
+ case 'export-data':download('Trama_datos_demo_'+today+'.json',T.exportData());toast('Copia de datos preparada para descargar.');break;
+ case 'import-data':$('import-file').value='';$('import-file').click();break;
+ case 'reset-demo':confirmation('¿Volver a los datos iniciales?','Se eliminarán los registros y cambios realizados en esta copia de la demo. Si querés conservarlos, guardá una copia de datos antes de continuar.','Restablecer demo',()=>{T.reset();ui.draft=null;ui.recipe=null;closeModal();navigate('home');toast('Demo restablecida con los datos iniciales.');},true);break;
+ }
+}
+document.addEventListener('click',e=>{const target=e.target.closest('[data-nav],[data-action],[data-filter]');if(!target||target.disabled)return;try{if(target.dataset.nav){closeModal();navigate(target.dataset.nav);return}if(target.dataset.filter){ui.filter=target.dataset.filter;render();return}execute(target.dataset.action,target.dataset.id||'',target)}catch(error){modalError(error)}});
+let searchTimer;
+document.addEventListener('input',e=>{const el=e.target;try{if(el.id==='page-search'){const value=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{ui.query=value;render();const input=$('page-search');input?.focus({preventScroll:true});if(input&&input.type!=='search')input.setSelectionRange(value.length,value.length)},180);return}if(el.closest('#quote-form'))updateCalculation();if(el.closest('#dialog')&&ui.modalContext?.type==='recipe')recipeCostPreview();if(['movement-qty','movement-material','movement-type'].includes(el.id))updateMovementHint()}catch(error){modalError(error)}});
+document.addEventListener('change',e=>{try{if(e.target.id==='status-filter'){ui.filter=e.target.value;render()}if(e.target.closest('#dialog')&&ui.modalContext?.type==='recipe')recipeCostPreview();if(['movement-material','movement-type'].includes(e.target.id))updateMovementHint()}catch(error){modalError(error)}});
+$('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>5*1024*1024){toast('La copia debe ser un archivo JSON de hasta 5 MB.',true);return}try{const text=await f.text();confirmation('Cargar una copia de datos',`Se reemplazarán los datos de esta demo por el contenido de <strong>${esc(f.name)}</strong>. Si el archivo no es válido, tus datos actuales se conservarán.`,'Cargar copia',()=>{T.importData(text);ui.draft=null;ui.recipe=null;closeModal();render();toast('Copia de datos cargada.');})}catch(error){modalError(error)}});
+$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const rect=$('dialog').getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeModal()}});
+$('dialog').addEventListener('cancel',()=>{ui.modalContext=null;confirmAction=null});
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('page-search')?.focus()}});
+render();
+if(T.getStorageStatus?.().persistent===false)setTimeout(()=>toast('Este navegador no permite guardar cambios. Exportá una copia antes de cerrar.',true),500);
+window.TramaUI={navigate,render};
+})();
+</script>
+</body>
+</html>
